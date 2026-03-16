@@ -4,6 +4,93 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { Mail, Lock, User } from 'lucide-react'
 
+// ─── FloatingInput ────────────────────────────────────────────────────────────
+// A controlled input with a label that floats above when focused or filled.
+function FloatingInput({ id, label, type = 'text', value, onChange, placeholder, icon: Icon, required, minLength }) {
+  const [focused, setFocused] = useState(false)
+  const lifted = focused || (value && value.length > 0)
+
+  return (
+    <div className="relative">
+      {/* Icon */}
+      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none z-10" />
+
+      {/* Floating label */}
+      <label
+        htmlFor={id}
+        className="absolute left-10 pointer-events-none transition-all duration-200 z-10"
+        style={{
+          top:      lifted ? '6px'        : '50%',
+          transform: lifted ? 'none'       : 'translateY(-50%)',
+          fontSize:  lifted ? '10px'       : '13px',
+          color:     lifted ? (focused ? '#3db274' : 'rgba(255,255,255,0.35)') : 'rgba(255,255,255,0.25)',
+          lineHeight: 1,
+        }}
+      >
+        {label}
+      </label>
+
+      {/* Input */}
+      <input
+        id={id}
+        type={type}
+        value={value}
+        onChange={onChange}
+        required={required}
+        minLength={minLength}
+        placeholder={focused ? placeholder : ''}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className="w-full pl-10 pr-4 pt-5 pb-2 bg-white/5 border rounded-xl text-white text-sm focus:outline-none transition-colors"
+        style={{
+          borderColor: focused ? 'rgba(61,178,116,0.5)' : 'rgba(255,255,255,0.08)',
+        }}
+      />
+    </div>
+  )
+}
+
+// ─── Uncontrolled FloatingInput (for the name field which has no value/onChange) ──
+function FloatingInputUncontrolled({ id, label, type = 'text', placeholder, icon: Icon }) {
+  const [focused, setFocused] = useState(false)
+  const [val, setVal] = useState('')
+  const lifted = focused || val.length > 0
+
+  return (
+    <div className="relative">
+      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none z-10" />
+
+      <label
+        htmlFor={id}
+        className="absolute left-10 pointer-events-none transition-all duration-200 z-10"
+        style={{
+          top:       lifted ? '6px'   : '50%',
+          transform: lifted ? 'none'  : 'translateY(-50%)',
+          fontSize:  lifted ? '10px'  : '13px',
+          color:     lifted ? (focused ? '#3db274' : 'rgba(255,255,255,0.35)') : 'rgba(255,255,255,0.25)',
+          lineHeight: 1,
+        }}
+      >
+        {label}
+      </label>
+
+      <input
+        id={id}
+        type={type}
+        value={val}
+        onChange={e => setVal(e.target.value)}
+        placeholder={focused ? placeholder : ''}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        className="w-full pl-10 pr-4 pt-5 pb-2 bg-white/5 border rounded-xl text-white text-sm focus:outline-none transition-colors"
+        style={{
+          borderColor: focused ? 'rgba(61,178,116,0.5)' : 'rgba(255,255,255,0.08)',
+        }}
+      />
+    </div>
+  )
+}
+
 export default function AuthPage({ mode = 'login' }) {
   const [isSignUp, setIsSignUp] = useState(mode === 'signup')
   const [email, setEmail] = useState('')
@@ -115,49 +202,39 @@ export default function AuthPage({ mode = 'login' }) {
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                     >
-                      <label className="block text-xs text-white/40 mb-1.5">Full name</label>
-                      <div className="relative">
-                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
-                        <input
-                          type="text"
-                          placeholder="Aftab Ahmed"
-                          className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/8 rounded-xl text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#3db274]/50 transition-colors"
-                        />
-                      </div>
+                      <FloatingInputUncontrolled
+                        id="name"
+                        label="Full name"
+                        type="text"
+                        placeholder="Aftab Ahmed"
+                        icon={User}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                <div>
-                  <label className="block text-xs text-white/40 mb-1.5">Email</label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      required
-                      placeholder="you@example.com"
-                      className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/8 rounded-xl text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#3db274]/50 transition-colors"
-                    />
-                  </div>
-                </div>
+                <FloatingInput
+                  id="email"
+                  label="Email"
+                  type="email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  required
+                  placeholder="you@example.com"
+                  icon={Mail}
+                />
 
-                <div>
-                  <label className="block text-xs text-white/40 mb-1.5">Password</label>
-                  <div className="relative">
-                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
-                    <input
-                      type="password"
-                      value={password}
-                      onChange={e => setPassword(e.target.value)}
-                      required
-                      minLength={6}
-                      placeholder="••••••••"
-                      className="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/8 rounded-xl text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#3db274]/50 transition-colors"
-                    />
-                  </div>
-                </div>
+                <FloatingInput
+                  id="password"
+                  label="Password"
+                  type="password"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  placeholder="••••••••"
+                  icon={Lock}
+                />
 
                 {error && (
                   <motion.p
