@@ -242,12 +242,17 @@ export default function Landing() {
       </section>
 
       <footer className="w-full border-t border-white/5 mt-10">
-        <div className="w-full px-4 sm:px-6 lg:px-10 py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="w-full px-10 py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <img src="/logo.png" alt="DriveAudit" className="h-8 w-auto" />
             <span className="text-xl font-bold" style={{ fontFamily: 'Sreda, sans-serif' }}>DriveAudit</span>
           </div>
-          <p className="text-xs text-white/20">© 2026 DriveAudit — your data never leaves your browser session.</p>
+          <div className="flex items-center gap-6">
+            <Link to="/privacy" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+              Privacy Policy
+            </Link>
+            <p className="text-xs text-white/20">© 2026 DriveAudit</p>
+          </div>
         </div>
       </footer>
       </motion.div>
