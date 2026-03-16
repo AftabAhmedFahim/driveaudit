@@ -47,32 +47,7 @@ export default function ScanResults({ results, drives }) {
     }
   }
 
-  const FileRow = ({ file, badge, badgeColor }) => {
-    const isTrashed = trashed.has(file.id)
-    const isTrashing = trashing.has(file.id)
-    const sizeBytes = parseInt(file.size || 0)
-    return (
-      <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 py-3 px-4 sm:px-5 transition-all ${isTrashed ? 'opacity-30' : 'hover:bg-white/2'}`}>
-        <div className={`text-xs px-2.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 ${badgeColor}`}>{badge}</div>
-        <div className="flex-1 min-w-0">
-          <p className="text-xs sm:text-sm text-white/75 truncate">{file.name}</p>
-          <p className="text-xs text-white/20 font-mono mt-0.5 truncate">{file.accountEmail}</p>
-        </div>
-        <div className="text-left sm:text-right shrink-0">
-          <div className="text-xs font-mono text-white/50">{formatBytes(sizeBytes)}</div>
-          <div className="text-xs text-[#3db274]/60">{formatCO2(calculateCarbonKg(sizeBytes))}/yr</div>
-        </div>
-        {!isTrashed ? (
-          <button disabled={isTrashing} onClick={() => handleTrash(file.id, file.driveId)}
-            className="text-xs px-3 py-1.5 rounded-lg border border-red-500/25 text-red-400/80 hover:bg-red-500/10 transition-colors disabled:opacity-50 shrink-0 self-start sm:self-auto">
-            {isTrashing ? '…' : 'Trash'}
-          </button>
-        ) : (
-          <span className="text-xs text-white/20 shrink-0">Trashed ✓</span>
-        )}
-      </div>
-    )
-  }
+
 
   const counts = {
     'Cross-drive dupes': crossDriveDuplicates.reduce((s, g) => s + g.files.length - 1, 0),
@@ -142,7 +117,10 @@ export default function ScanResults({ results, drives }) {
                         {fi === 0 && <div className="px-4 sm:px-5 pt-2"><span className="text-xs text-[#3db274]/60">Keep (most recent)</span></div>}
                         <FileRow file={file}
                           badge={fi === 0 ? 'Keep' : 'Duplicate'}
-                          badgeColor={fi === 0 ? 'bg-[#3db274]/10 text-[#3db274]/70' : 'bg-red-500/15 text-red-400'} />
+                          badgeColor={fi === 0 ? 'bg-[#3db274]/10 text-[#3db274]/70' : 'bg-red-500/15 text-red-400'}
+                          isTrashed={trashed.has(file.id)}
+                          isTrashing={trashing.has(file.id)}
+                          onTrash={() => handleTrash(file.id, file.driveId)} />
                       </div>
                     ))}
                 </div>
@@ -160,7 +138,8 @@ export default function ScanResults({ results, drives }) {
                   <span className="text-xs text-white/25">{group.length} copies · {accountEmail}</span>
                 </div>
                 {group.slice(1).map(f => (
-                  <FileRow key={f.id} file={{ ...f, driveId, accountEmail }} badge="Duplicate" badgeColor="bg-red-500/15 text-red-400" />
+                  <FileRow key={f.id} file={{ ...f, driveId, accountEmail }} badge="Duplicate" badgeColor="bg-red-500/15 text-red-400"
+                    isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)} onTrash={() => handleTrash(f.id, driveId)} />
                 ))}
               </div>
             ))}
@@ -170,18 +149,45 @@ export default function ScanResults({ results, drives }) {
         {activeTab === 'Old files' && (
           allOldFiles.length === 0 ? <Empty text="No files older than 2 years found" /> :
           <div className="divide-y divide-white/3">
-            {allOldFiles.map(f => <FileRow key={f.id} file={f} badge="2+ yrs" badgeColor="bg-amber-500/15 text-amber-400" />)}
+            {allOldFiles.map(f => <FileRow key={f.id} file={f} badge="2+ yrs" badgeColor="bg-amber-500/15 text-amber-400"
+              isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)} onTrash={() => handleTrash(f.id, f.driveId)} />)}
           </div>
         )}
 
         {activeTab === 'Large files' && (
           allLargeFiles.length === 0 ? <Empty text="No unusually large files found" /> :
           <div className="divide-y divide-white/3">
-            {allLargeFiles.map(f => <FileRow key={f.id} file={f} badge="Large" badgeColor="bg-blue-500/15 text-blue-400" />)}
+            {allLargeFiles.map(f => <FileRow key={f.id} file={f} badge="Large" badgeColor="bg-blue-500/15 text-blue-400"
+              isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)} onTrash={() => handleTrash(f.id, f.driveId)} />)}
           </div>
         )}
 
       </div>
+    </div>
+  )
+}
+
+function FileRow({ file, badge, badgeColor, isTrashed, isTrashing, onTrash }) {
+  const sizeBytes = parseInt(file.size || 0)
+  return (
+    <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 py-3 px-4 sm:px-5 transition-all ${isTrashed ? 'opacity-30' : 'hover:bg-white/2'}`}>
+      <div className={`text-xs px-2.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 ${badgeColor}`}>{badge}</div>
+      <div className="flex-1 min-w-0">
+        <p className="text-xs sm:text-sm text-white/75 truncate">{file.name}</p>
+        <p className="text-xs text-white/20 font-mono mt-0.5 truncate">{file.accountEmail}</p>
+      </div>
+      <div className="text-left sm:text-right shrink-0">
+        <div className="text-xs font-mono text-white/50">{formatBytes(sizeBytes)}</div>
+        <div className="text-xs text-[#3db274]/60">{formatCO2(calculateCarbonKg(sizeBytes))}/yr</div>
+      </div>
+      {!isTrashed ? (
+        <button disabled={isTrashing} onClick={onTrash}
+          className="text-xs px-3 py-1.5 rounded-lg border border-red-500/25 text-red-400/80 hover:bg-red-500/10 transition-colors disabled:opacity-50 shrink-0 self-start sm:self-auto">
+          {isTrashing ? '…' : 'Trash'}
+        </button>
+      ) : (
+        <span className="text-xs text-white/20 shrink-0">Trashed ✓</span>
+      )}
     </div>
   )
 }
