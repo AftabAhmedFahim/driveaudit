@@ -107,7 +107,7 @@ export default function Privacy() {
 
             <section>
               <h2 className="text-xl font-semibold text-white mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>10. Contact</h2>
-              <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:aftabfahim.official@gmail.com" className="text-[#3db274] hover:text-[#4dc785] transition-colors">aftabrahim.official@gmail.com</a></p>
+              <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:aftabfahim.official@gmail.com" className="text-[#3db274] hover:text-[#4dc785] transition-colors">aftabfahim.official@gmail.com</a></p>
             </section>
 
           </div>

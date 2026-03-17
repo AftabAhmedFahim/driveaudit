@@ -4,53 +4,8 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { Leaf, Search, Copy, Clock, HardDrive, Users, Globe, Zap, TrendingDown, FileText, Folder } from 'lucide-react'
 
-// ─── Typewriter Credit ────────────────────────────────────────────────────────
-const FULL_NAME  = 'Aftab Ahmed Fahim'
-const TYPE_SPEED = 75   // ms per character
-const DELETE_SPEED = 40
-const PAUSE_FULL  = 2200 // pause when fully typed
-const PAUSE_EMPTY = 600  // pause when fully deleted
-
+// Static credit — no looping typewriter animation
 function TypewriterCredit() {
-  const [displayed, setDisplayed] = useState('')
-  const stateRef = useRef({ phase: 'typing', index: 0 })
-  const timeoutRef = useRef(null)
-
-  useEffect(() => {
-    function tick() {
-      const s = stateRef.current
-
-      if (s.phase === 'typing') {
-        if (s.index < FULL_NAME.length) {
-          s.index += 1
-          setDisplayed(FULL_NAME.slice(0, s.index))
-          timeoutRef.current = setTimeout(tick, TYPE_SPEED)
-        } else {
-          s.phase = 'pausing'
-          timeoutRef.current = setTimeout(() => {
-            s.phase = 'deleting'
-            tick()
-          }, PAUSE_FULL)
-        }
-      } else if (s.phase === 'deleting') {
-        if (s.index > 0) {
-          s.index -= 1
-          setDisplayed(FULL_NAME.slice(0, s.index))
-          timeoutRef.current = setTimeout(tick, DELETE_SPEED)
-        } else {
-          s.phase = 'waiting'
-          timeoutRef.current = setTimeout(() => {
-            s.phase = 'typing'
-            tick()
-          }, PAUSE_EMPTY)
-        }
-      }
-    }
-
-    timeoutRef.current = setTimeout(tick, TYPE_SPEED)
-    return () => clearTimeout(timeoutRef.current)
-  }, [])
-
   return (
     <a
       href="https://github.com/aftabahmedfahim"
@@ -60,85 +15,26 @@ function TypewriterCredit() {
       aria-label="Developed by Aftab Ahmed Fahim — GitHub"
     >
       <span className="text-sm text-white/30">Developed by</span>
-      <span className="text-sm text-[#3db274] font-medium min-w-[1ch] group-hover:text-[#4dc785] transition-colors">
-        {displayed}
-        {/* blinking cursor */}
-        <motion.span
-          animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.55, repeat: Infinity, repeatType: 'reverse' }}
-          className="inline-block ml-px w-px h-3.5 bg-[#3db274] align-middle"
-        />
+      <span className="text-sm text-[#3db274] font-medium group-hover:text-[#4dc785] transition-colors">
+        Aftab Ahmed Fahim
       </span>
     </a>
   )
 }
 
-// ─── Aurora Background ────────────────────────────────────────────────────────
-function AuroraBackground() {
-  return (
-    <div className="fixed inset-0 overflow-hidden pointer-events-none">
-      {/* Gradient Orbs */}
-      <motion.div
-        className="absolute top-0 left-1/4 w-[800px] h-[800px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%)',
-          filter: 'blur(80px)',
-        }}
-        animate={{ x: [0, 100, 0], y: [0, -50, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute top-1/3 right-1/4 w-[600px] h-[600px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(52, 211, 153, 0.12) 0%, transparent 70%)',
-          filter: 'blur(100px)',
-        }}
-        animate={{ x: [0, -80, 0], y: [0, 80, 0], scale: [1, 1.15, 1] }}
-        transition={{ duration: 25, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute bottom-0 left-1/2 w-[700px] h-[700px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(5, 150, 105, 0.1) 0%, transparent 70%)',
-          filter: 'blur(90px)',
-        }}
-        animate={{ x: [0, 60, 0], y: [0, -40, 0], scale: [1, 1.08, 1] }}
-        transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      {/* Grain overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.015]"
-        style={{
-          backgroundImage:
-            'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 400 400\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E")',
-        }}
-      />
-    </div>
-  )
-}
-
-// ─── Drive Visualization ──────────────────────────────────────────────────────
-// Two drives, each with 3 evenly-spaced files.
-// Duplicate pairs are connected by animated dashed lines + a travelling dot.
-const ICON_SIZE = 56   // px — square icon card
-const COL_GAP   = 120  // px — horizontal spacing between icons
-const ROW_A_Y   = 52   // centre-Y for Drive A row  (top)
-const ROW_B_Y   = 172  // centre-Y for Drive B row  (bottom)
-const START_X   = 96   // centre-X of first column
-// Derived centres for each card (used for SVG lines and pulse dots)
+const ICON_SIZE = 56
+const COL_GAP   = 120
+const ROW_A_Y   = 52
+const ROW_B_Y   = 172
+const START_X   = 96
 const centres = {
-  // Drive A
   a1: { x: START_X,             y: ROW_A_Y },
   a2: { x: START_X + COL_GAP,   y: ROW_A_Y },
   a3: { x: START_X + COL_GAP*2, y: ROW_A_Y },
-  // Drive B
   b1: { x: START_X,             y: ROW_B_Y },
   b2: { x: START_X + COL_GAP,   y: ROW_B_Y },
   b3: { x: START_X + COL_GAP*2, y: ROW_B_Y },
 }
-
-// Which pairs are duplicates (connected by animated line)
 const duplicatePairs = [
   { from: centres.a1, to: centres.b1, delay: 0.9  },
   { from: centres.a3, to: centres.b3, delay: 1.1  },
@@ -151,12 +47,11 @@ function FileCard({ icon: Icon, isDuplicate, delay, label }) {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ delay, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ scale: 1.08, y: -4 }}
       className="relative flex flex-col items-center gap-2"
     >
       <div className="relative">
         <div
-          className="rounded-xl backdrop-blur-md border flex items-center justify-center shadow-lg transition-all cursor-pointer"
+          className="rounded-xl border flex items-center justify-center shadow-lg"
           style={{
             width: ICON_SIZE, height: ICON_SIZE,
             background: isDuplicate ? 'rgba(16,185,129,0.12)' : 'rgba(255,255,255,0.07)',
@@ -181,21 +76,25 @@ function FileCard({ icon: Icon, isDuplicate, delay, label }) {
   )
 }
 
+// CSS-only pulse dot — no JS per-frame updates
 function PulseDot({ from, to, delay }) {
   return (
-    <motion.div
-      className="absolute w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_2px_rgba(16,185,129,0.6)]"
-      style={{ left: from.x - 4, top: from.y - 4 }}
-      animate={{ x: [0, to.x - from.x, 0], y: [0, to.y - from.y, 0] }}
-      transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay, repeatDelay: 0.6 }}
+    <div
+      className="pulse-dot absolute w-2 h-2 rounded-full bg-emerald-400"
+      style={{
+        left: from.x - 4,
+        top: from.y - 4,
+        '--dx': `${to.x - from.x}px`,
+        '--dy': `${to.y - from.y}px`,
+        animationDelay: `${delay}s`,
+      }}
     />
   )
 }
 
 function DriveVisualization() {
-  // SVG viewBox dimensions — matches the layout math above
-  const VW = START_X * 2 + COL_GAP * 2   // 432
-  const VH = ROW_B_Y + ICON_SIZE / 2 + 40 // ~240
+  const VW = START_X * 2 + COL_GAP * 2
+  const VH = ROW_B_Y + ICON_SIZE / 2 + 40
 
   const driveA = [
     { icon: FileText, isDuplicate: true,  delay: 0.1, label: 'report.pdf',  centre: centres.a1 },
@@ -210,7 +109,6 @@ function DriveVisualization() {
 
   return (
     <section className="w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
-      {/* Heading */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -224,7 +122,6 @@ function DriveVisualization() {
         <p className="text-white/40">MD5 fingerprinting across every connected drive</p>
       </motion.div>
 
-      {/* Panel */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -233,15 +130,12 @@ function DriveVisualization() {
         className="relative rounded-3xl border border-white/8 overflow-hidden max-w-2xl mx-auto"
         style={{ background: 'linear-gradient(160deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)' }}
       >
-        {/* Corner glow */}
         <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.12) 0%, transparent 70%)' }} />
         <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full pointer-events-none"
           style={{ background: 'radial-gradient(circle, rgba(20,184,166,0.08) 0%, transparent 70%)' }} />
 
         <div className="relative px-8 pt-8 pb-10">
-
-          {/* Drive A row */}
           <div className="mb-1">
             <p className="text-[11px] font-semibold text-white/25 uppercase tracking-widest mb-4 text-center">Drive A</p>
             <div className="flex items-center justify-center gap-14">
@@ -249,7 +143,6 @@ function DriveVisualization() {
             </div>
           </div>
 
-          {/* SVG connecting lines — sit between the two rows */}
           <div className="relative h-14 my-1">
             <svg
               className="absolute inset-0 w-full h-full overflow-visible"
@@ -277,13 +170,11 @@ function DriveVisualization() {
                 />
               ))}
             </svg>
-            {/* Travelling pulse dots */}
             {duplicatePairs.map((p, i) => (
               <PulseDot key={i} from={p.from} to={p.to} delay={p.delay + 0.9} />
             ))}
           </div>
 
-          {/* Drive B row */}
           <div className="mt-1">
             <div className="flex items-center justify-center gap-14">
               {driveB.map((f, i) => <FileCard key={i} {...f} />)}
@@ -291,7 +182,6 @@ function DriveVisualization() {
             <p className="text-[11px] font-semibold text-white/25 uppercase tracking-widest mt-4 text-center">Drive B</p>
           </div>
 
-          {/* Status pill */}
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -300,33 +190,22 @@ function DriveVisualization() {
             className="mt-7 flex justify-center"
           >
             <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-emerald-400/25 bg-emerald-400/5">
-              <motion.div
-                className="w-1.5 h-1.5 rounded-full bg-emerald-400"
-                animate={{ opacity: [1, 0.3, 1] }}
-                transition={{ duration: 1.4, repeat: Infinity }}
-              />
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-xs font-medium text-emerald-400">Detecting duplicates across drives…</span>
             </div>
           </motion.div>
-
         </div>
 
-        {/* Scan line */}
-        <motion.div
-          className="absolute left-0 w-full h-px"
+        {/* CSS scan line */}
+        <div className="scan-line absolute left-0 w-full h-px pointer-events-none"
           style={{ background: 'linear-gradient(90deg, transparent, rgba(16,185,129,0.45), transparent)' }}
-          initial={{ top: 0, opacity: 0 }}
-          animate={{ top: ['0%', '100%'], opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: 'linear', delay: 1 }}
         />
       </motion.div>
     </section>
   )
 }
 
-// ─── TypeText ─────────────────────────────────────────────────────────────────
-// Types text once when the element enters the viewport, then stays static.
-// cardDelay: extra seconds to wait after the card's own entrance animation.
+// Types once on viewport entry — no looping
 function TypeText({ text, speed = 20, cardDelay = 0 }) {
   const [displayed, setDisplayed] = useState('')
   const [done, setDone]           = useState(false)
@@ -339,7 +218,6 @@ function TypeText({ text, speed = 20, cardDelay = 0 }) {
       ([entry]) => {
         if (entry.isIntersecting && !startedRef.current) {
           startedRef.current = true
-          // honour the card's entrance delay before typing begins
           const kick = setTimeout(() => {
             let i = 0
             function tick() {
@@ -369,17 +247,12 @@ function TypeText({ text, speed = 20, cardDelay = 0 }) {
     <span ref={ref}>
       {displayed}
       {!done && (
-        <motion.span
-          animate={{ opacity: [1, 0] }}
-          transition={{ duration: 0.5, repeat: Infinity, repeatType: 'reverse' }}
-          className="inline-block w-px h-[0.9em] bg-current align-middle ml-px opacity-70"
-        />
+        <span className="inline-block w-px h-[0.9em] bg-current align-middle ml-px opacity-70 animate-pulse" />
       )}
     </span>
   )
 }
 
-// ─── Page data ────────────────────────────────────────────────────────────────
 const features = [
   { icon: Users,    title: 'Multi-account scanning', desc: 'Connect unlimited Google Drive accounts and scan them all in one unified view.' },
   { icon: Copy,     title: 'Cross-drive duplicates',  desc: 'Find identical files spread across different accounts using MD5 fingerprinting.' },
@@ -400,7 +273,6 @@ const stats = [
   { value: '100%',   label: 'free to get started',                   from: 0, to: 100,   suffix: '%', decimals: 0 },
 ]
 
-// ─── Counting Number ──────────────────────────────────────────────────────────
 function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, duration = 1800, introComplete = false }) {
   const [count, setCount] = useState(from)
   const [started, setStarted] = useState(false)
@@ -408,7 +280,6 @@ function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, dura
   const rafRef = useRef(null)
   const isVisibleRef = useRef(false)
 
-  // Watch intersection — but only trigger once intro is done
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => { isVisibleRef.current = entry.isIntersecting },
@@ -418,7 +289,6 @@ function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, dura
     return () => observer.disconnect()
   }, [])
 
-  // Start counting as soon as intro completes AND element is visible
   useEffect(() => {
     if (!introComplete || started) return
     if (isVisibleRef.current) setStarted(true)
@@ -445,20 +315,15 @@ function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, dura
   )
 }
 
-// ─── Landing ──────────────────────────────────────────────────────────────────
 export default function Landing() {
   const { user } = useAuth()
   const [showIntro, setShowIntro] = useState(true)
 
+  useEffect(() => { window.scrollTo(0, 0) }, [])
   useEffect(() => {
-    window.scrollTo(0, 0)
+    const t = window.setTimeout(() => setShowIntro(false), 1700)
+    return () => window.clearTimeout(t)
   }, [])
-
-  useEffect(() => {
-    const introTimer = window.setTimeout(() => setShowIntro(false), 1700)
-    return () => window.clearTimeout(introTimer)
-  }, [])
-
   useEffect(() => {
     document.body.style.overflowY = showIntro ? 'hidden' : ''
     return () => { document.body.style.overflowY = '' }
@@ -467,10 +332,6 @@ export default function Landing() {
   return (
     <div className="w-full min-h-screen bg-[#0a0f0d] text-white overflow-x-hidden" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
 
-      {/* ── Aurora background (sits behind everything) ── */}
-      <AuroraBackground />
-
-      {/* ── Intro splash ── */}
       <AnimatePresence>
         {showIntro && (
           <motion.div
@@ -494,21 +355,13 @@ export default function Landing() {
         )}
       </AnimatePresence>
 
-      {/* ── Main content ── */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={showIntro ? { opacity: 0, y: 40 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className={showIntro ? 'pointer-events-none select-none' : ''}
       >
-
-        {/* Nav */}
-        <motion.nav
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full border-b border-white/5 backdrop-blur-sm bg-[#0a0f0d]/80 sticky top-0 z-50"
-        >
+        <nav className="w-full border-b border-white/5 bg-[#0a0f0d]/90 sticky top-0 z-50">
           <div className="w-full px-4 sm:px-6 lg:px-10 py-3 sm:py-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <img src="/logo.png" alt="DriveAudit" className="h-8 w-auto" />
@@ -516,27 +369,25 @@ export default function Landing() {
             </div>
             <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
               {user ? (
-                <Link to="/dashboard" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-all hover:scale-105">
+                <Link to="/dashboard" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors">
                   Go to dashboard
                 </Link>
               ) : (
                 <>
                   <Link to="/login" className="text-xs sm:text-sm text-white/50 hover:text-white transition-colors px-3 py-2">Sign in</Link>
-                  <Link to="/signup" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-all hover:scale-105">
+                  <Link to="/signup" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors">
                     Get started free
                   </Link>
                 </>
               )}
             </div>
           </div>
-        </motion.nav>
+        </nav>
 
-        {/* ── Typewriter credit strip ── */}
         <div className="w-full px-4 sm:px-6 lg:px-10 py-2.5 border-b border-white/[0.03]">
           <TypewriterCredit />
         </div>
 
-        {/* Hero */}
         <section className="w-full px-4 sm:px-6 lg:px-10 pt-16 sm:pt-24 lg:pt-28 pb-16 sm:pb-20 lg:pb-24 text-center">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -565,11 +416,11 @@ export default function Landing() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="flex items-center justify-center gap-4 flex-wrap"
           >
-            <Link to="/signup" className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-medium transition-all hover:scale-105 shadow-lg shadow-[#3db274]/20">
+            <Link to="/signup" className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-medium transition-colors shadow-lg shadow-[#3db274]/20">
               <Zap className="w-4 h-4" />
               Audit your drives free
             </Link>
-            <Link to="/login" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/10 hover:border-white/20 hover:bg-white/5 text-white/70 font-medium transition-all">
+            <Link to="/login" className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-3.5 rounded-full border border-white/10 hover:border-white/20 hover:bg-white/5 text-white/70 font-medium transition-colors">
               Sign in
             </Link>
           </motion.div>
@@ -581,26 +432,18 @@ export default function Landing() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 sm:mt-16 lg:mt-20 max-w-5xl mx-auto"
           >
             {stats.map((s, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.6 + i * 0.1, duration: 0.5 }}
-                className="p-5 rounded-2xl bg-white/3 border border-white/5"
-              >
+              <div key={i} className="p-5 rounded-2xl bg-white/3 border border-white/5">
                 <div className="text-3xl font-bold text-[#3db274] mb-1" style={{ fontFamily: 'Sreda, sans-serif' }}>
                   <CountingNumber from={s.from} to={s.to} suffix={s.suffix} prefix={s.prefix || ''} decimals={s.decimals} introComplete={!showIntro} />
                 </div>
                 <div className="text-xs text-white/30 leading-relaxed">{s.label}</div>
-              </motion.div>
+              </div>
             ))}
           </motion.div>
         </section>
 
-        {/* ── Drive Visualization ── */}
         <DriveVisualization />
 
-        {/* Features */}
         <section className="w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
           <motion.div
             initial={{ opacity: 0 }}
@@ -622,8 +465,7 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                whileHover={{ y: -6 }}
-                className="p-6 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/30 transition-all group"
+                className="p-6 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/30 transition-colors group"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#3db274]/10 flex items-center justify-center text-[#3db274] mb-4 group-hover:bg-[#3db274]/20 transition-colors">
                   <f.icon className="w-5 h-5" />
@@ -639,7 +481,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* Extras */}
         <section className="w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {extras.map((e, i) => (
@@ -649,7 +490,7 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-6 sm:p-8 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/20 transition-all"
+                className="p-6 sm:p-8 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/20 transition-colors"
               >
                 <e.icon className="w-10 h-10 text-[#3db274] mb-4" />
                 <h3 className="text-xl font-semibold mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>
@@ -663,7 +504,6 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* CTA */}
         <section className="w-full px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -678,14 +518,13 @@ export default function Landing() {
             <p className="text-white/40 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
               Join users reducing their digital carbon footprint while reclaiming storage space.
             </p>
-            <Link to="/signup" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-semibold transition-all hover:scale-105 shadow-lg shadow-[#3db274]/20">
+            <Link to="/signup" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-semibold transition-colors shadow-lg shadow-[#3db274]/20">
               <Zap className="w-4 h-4" />
               Get started free
             </Link>
           </motion.div>
         </section>
 
-        {/* Footer */}
         <footer className="w-full border-t border-white/5 mt-10">
           <div className="w-full px-10 py-8 sm:py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">

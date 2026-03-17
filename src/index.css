@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'Sreda';
-  src: url('/fonts/sreda.ttf') format('truetype');
+  src: url('/fonts/sreda.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: 'SFProDisplay';
-  src: url('/fonts/sfprodisplay.ttf') format('truetype');
+  src: url('/fonts/sfprodisplay.woff2') format('woff2');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,12 @@
   }
   body {
     font-family: 'SFProDisplay', sans-serif;
-    background: #0a0f0d;
+    /* Static aurora — no animated blobs, no filter:blur */
+    background:
+      radial-gradient(ellipse at 25% 0%,   rgba(16, 185, 129, 0.13) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 35%,  rgba(52, 211, 153, 0.09) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%,  rgba(5,  150, 105, 0.07) 0%, transparent 55%),
+      #0a0f0d;
     color: #e8f0eb;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -36,13 +41,13 @@
 }
 
 @layer utilities {
+  /* Removed backdrop-filter:blur — too expensive on mobile */
   .glass {
-    background: rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
   }
   .glass-hover:hover {
-    background: rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.09);
     border-color: rgba(255,255,255,0.14);
   }
   .font-sf { font-family: 'SFProDisplay', sans-serif !important; }
@@ -54,4 +59,30 @@
   }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* CSS-driven pulse dot — replaces Framer Motion JS animation */
+@keyframes pulseDotAnim {
+  0%   { transform: translate(0, 0); opacity: 1; }
+  45%  { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+  50%  { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  55%  { transform: translate(0, 0); opacity: 0; }
+  60%  { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 1; }
+}
+.pulse-dot {
+  animation: pulseDotAnim 3s ease-in-out infinite;
+  box-shadow: 0 0 6px 2px rgba(16,185,129,0.6);
+}
+
+/* CSS scan line — replaces Framer Motion infinite animation */
+@keyframes scanLine {
+  0%   { top: 0%;   opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+.scan-line {
+  animation: scanLine 3.5s linear infinite;
+  animation-delay: 1s;
 }
