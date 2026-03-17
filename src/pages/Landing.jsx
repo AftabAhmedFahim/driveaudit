@@ -278,20 +278,20 @@ function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, dura
   const [started, setStarted] = useState(false)
   const ref = useRef(null)
   const rafRef = useRef(null)
-  const isVisibleRef = useRef(false)
 
   useEffect(() => {
+    if (started) return
     const observer = new IntersectionObserver(
-      ([entry]) => { isVisibleRef.current = entry.isIntersecting },
-      { threshold: 0.5 }
+      ([entry]) => {
+        if (entry.isIntersecting && introComplete) {
+          setStarted(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.3 }
     )
     if (ref.current) observer.observe(ref.current)
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (!introComplete || started) return
-    if (isVisibleRef.current) setStarted(true)
   }, [introComplete, started])
 
   useEffect(() => {
@@ -308,11 +308,7 @@ function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, dura
     return () => cancelAnimationFrame(rafRef.current)
   }, [started, from, to, duration])
 
-  return (
-    <span ref={ref}>
-      {prefix}{count.toFixed(decimals)}{suffix}
-    </span>
-  )
+  return <span ref={ref}>{prefix}{count.toFixed(decimals)}{suffix}</span>
 }
 
 export default function Landing() {
