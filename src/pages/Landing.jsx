@@ -4,8 +4,32 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { Leaf, Search, Copy, Clock, HardDrive, Users, Globe, Zap, TrendingDown, FileText, Folder } from 'lucide-react'
 
-// Static credit — no looping typewriter animation
+// Looping typewriter credit
 function TypewriterCredit() {
+  const fullName = 'Aftab Ahmed Fahim'
+  const [typedName, setTypedName] = useState('')
+  const [isDeleting, setIsDeleting] = useState(false)
+
+  useEffect(() => {
+    let timer
+
+    if (!isDeleting && typedName.length < fullName.length) {
+      timer = setTimeout(() => {
+        setTypedName(fullName.slice(0, typedName.length + 1))
+      }, 90)
+    } else if (!isDeleting && typedName.length === fullName.length) {
+      timer = setTimeout(() => setIsDeleting(true), 1100)
+    } else if (isDeleting && typedName.length > 0) {
+      timer = setTimeout(() => {
+        setTypedName(fullName.slice(0, typedName.length - 1))
+      }, 60)
+    } else if (isDeleting && typedName.length === 0) {
+      timer = setTimeout(() => setIsDeleting(false), 350)
+    }
+
+    return () => clearTimeout(timer)
+  }, [typedName, isDeleting, fullName])
+
   return (
     <a
       href="https://github.com/aftabahmedfahim"
@@ -16,7 +40,8 @@ function TypewriterCredit() {
     >
       <span className="text-sm text-white/30">Developed by</span>
       <span className="text-sm text-[#3db274] font-medium group-hover:text-[#4dc785] transition-colors">
-        Aftab Ahmed Fahim
+        {typedName}
+        <span className="inline-block w-px h-[0.9em] ml-0.5 bg-current align-middle animate-pulse" />
       </span>
     </a>
   )
@@ -117,7 +142,7 @@ function DriveVisualization() {
         className="text-center mb-10"
       >
         <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>
-          See duplicates in real time
+          <span className="heading-gradient">See duplicates in real time</span>
         </h2>
         <p className="text-white/40">MD5 fingerprinting across every connected drive</p>
       </motion.div>
@@ -155,24 +180,7 @@ function DriveVisualization() {
                   <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.7" />
                 </linearGradient>
               </defs>
-              {duplicatePairs.map((p, i) => (
-                <motion.line
-                  key={i}
-                  x1={p.from.x} y1={p.from.y}
-                  x2={p.to.x}   y2={p.to.y}
-                  stroke="url(#dup-grad)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  whileInView={{ pathLength: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: p.delay, duration: 0.9 }}
-                />
-              ))}
             </svg>
-            {duplicatePairs.map((p, i) => (
-              <PulseDot key={i} from={p.from} to={p.to} delay={p.delay + 0.9} />
-            ))}
           </div>
 
           <div className="mt-1">
@@ -365,13 +373,13 @@ export default function Landing() {
             </div>
             <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
               {user ? (
-                <Link to="/dashboard" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors">
+                <Link to="/dashboard" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors btn-shine">
                   Go to dashboard
                 </Link>
               ) : (
                 <>
                   <Link to="/login" className="text-xs sm:text-sm text-white/50 hover:text-white transition-colors px-3 py-2">Sign in</Link>
-                  <Link to="/signup" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors">
+                  <Link to="/signup" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors btn-shine">
                     Get started free
                   </Link>
                 </>
@@ -393,7 +401,7 @@ export default function Landing() {
             style={{ fontFamily: 'Sreda, sans-serif' }}
           >
             Clean drives,<br />
-            <span className="text-[#3db274]">clear conscience.</span>
+            <span className="hero-clear-gradient">clear conscience.</span>
           </motion.h1>
 
           <motion.p
@@ -412,7 +420,7 @@ export default function Landing() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="flex items-center justify-center gap-4 flex-wrap"
           >
-            <Link to="/signup" className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-medium transition-colors shadow-lg shadow-[#3db274]/20">
+            <Link to="/signup" className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-medium transition-colors shadow-lg shadow-[#3db274]/20 btn-shine">
               <Zap className="w-4 h-4" />
               Audit your drives free
             </Link>
@@ -449,7 +457,7 @@ export default function Landing() {
             className="text-center mb-14"
           >
             <h2 className="text-3xl sm:text-4xl font-bold mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>
-              Powerful features for cloud hygiene
+              <span className="heading-gradient">Powerful features for cloud hygiene</span>
             </h2>
             <p className="text-white/40">Everything you need to take control of your storage</p>
           </motion.div>
@@ -514,7 +522,7 @@ export default function Landing() {
             <p className="text-white/40 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
               Join users reducing their digital carbon footprint while reclaiming storage space.
             </p>
-            <Link to="/signup" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-semibold transition-colors shadow-lg shadow-[#3db274]/20">
+            <Link to="/signup" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-semibold transition-colors shadow-lg shadow-[#3db274]/20 btn-shine">
               <Zap className="w-4 h-4" />
               Get started free
             </Link>
