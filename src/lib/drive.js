@@ -11,8 +11,9 @@ export async function fetchAllFileMetadata(accessToken) {
   do {
     const params = new URLSearchParams({
       pageSize: PAGE_SIZE,
-      fields: 'nextPageToken,files(id,name,size,mimeType,modifiedTime,md5Checksum,parents,trashed)',
-      q: 'trashed=false',
+      fields: 'nextPageToken,files(id,name,size,mimeType,modifiedTime,md5Checksum,parents,trashed,capabilities(canTrash),ownedByMe)',
+      // Exclude "Shared with me": scan only files owned by the connected account.
+      q: "trashed=false and 'me' in owners",
       ...(pageToken && { pageToken }),
     })
 
@@ -30,7 +31,36 @@ export async function fetchAllFileMetadata(accessToken) {
     pageToken = data.nextPageToken
   } while (pageToken)
 
-  return files.filter(f => f.size && parseInt(f.size) > 0)
+  // Safety guard in case any non-owned file slips through from API edge cases.
+  return files.filter(f => f.ownedByMe && f.size && parseInt(f.size) > 0)
+}
+
+export function canTrashFile(file) {
+  if (!file) return false
+  if (typeof file?.capabilities?.canTrash === 'boolean') return file.capabilities.canTrash
+  return true
+}
+
+function getDriveErrorMessage(status, errBody) {
+  const message = errBody?.error?.message
+  const reason = errBody?.error?.errors?.[0]?.reason
+
+  if (reason === 'insufficientFilePermissions') {
+    return 'You do not have permission to trash this file (it may be shared or read-only).'
+  }
+
+  if (
+    reason === 'insufficientPermissions' ||
+    /insufficient authentication scopes/i.test(message || '')
+  ) {
+    return 'Drive permission scope is outdated. Reconnect this Drive account, then scan again.'
+  }
+
+  if (status === 401) {
+    return 'Drive access expired. Reconnect this account and try again.'
+  }
+
+  return message || `Failed to trash file (${status})`
 }
 
 export async function fetchDriveUserInfo(accessToken) {
@@ -42,7 +72,12 @@ export async function fetchDriveUserInfo(accessToken) {
 }
 
 export async function trashFile(accessToken, fileId) {
-  const res = await fetch(`${DRIVE_API}/files/${fileId}`, {
+  const params = new URLSearchParams({
+    supportsAllDrives: 'true',
+    fields: 'id,trashed',
+  })
+
+  const res = await fetch(`${DRIVE_API}/files/${fileId}?${params}`, {
     method: 'PATCH',
     headers: {
       Authorization: `Bearer ${accessToken}`,
@@ -50,8 +85,20 @@ export async function trashFile(accessToken, fileId) {
     },
     body: JSON.stringify({ trashed: true }),
   })
-  if (!res.ok) throw new Error('Failed to trash file')
-  return res.json()
+
+  if (!res.ok) {
+    // Try to parse error body, fall back to status text
+    let errorBody = null
+    try {
+      errorBody = await res.json()
+    } catch (_) {}
+    throw new Error(getDriveErrorMessage(res.status, errorBody))
+  }
+
+  // Google returns 200 with the updated file object OR an empty body.
+  // Safely handle both — never call res.json() unconditionally.
+  const text = await res.text()
+  return text ? JSON.parse(text) : { trashed: true }
 }
 
 export function analyzeFiles(files) {

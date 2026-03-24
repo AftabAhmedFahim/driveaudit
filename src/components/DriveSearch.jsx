@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { formatBytes } from '../lib/carbon'
-import { trashFile } from '../lib/drive'
+import { trashFile, canTrashFile } from '../lib/drive'
 import { useDrives } from '../context/DrivesContext'
 import { Search, X } from 'lucide-react'
 
@@ -8,6 +8,7 @@ export default function DriveSearch({ results, drives }) {
   const [query, setQuery] = useState('')
   const [trashing, setTrashing] = useState(new Set())
   const [trashed, setTrashed] = useState(new Set())
+  const [trashErrors, setTrashErrors] = useState({}) // fileId → error message
   const { refreshDriveToken } = useDrives()
 
   const matches = useMemo(() => {
@@ -24,21 +25,32 @@ export default function DriveSearch({ results, drives }) {
       .slice(0, 50)
   }, [query, results])
 
-  const getDriveToken = async (driveId) => {
+  // Always get a fresh token — refresh proactively if within 2 minutes of expiry
+  const getFreshToken = async (driveId) => {
     const drive = (drives || []).find(d => d.id === driveId)
-    if (!drive) throw new Error('Drive not found')
+    if (!drive) throw new Error('Drive not found — try reconnecting it.')
+
     const expiresAt = new Date(drive.expires_at)
-    if (expiresAt <= new Date()) return refreshDriveToken(drive)
+    const twoMinutesFromNow = new Date(Date.now() + 2 * 60 * 1000)
+
+    if (expiresAt <= twoMinutesFromNow) {
+      return refreshDriveToken(drive)
+    }
+
     return drive.access_token
   }
 
   const handleTrash = async (fileId, driveId) => {
     setTrashing(prev => new Set([...prev, fileId]))
+    setTrashErrors(prev => { const e = { ...prev }; delete e[fileId]; return e })
+
     try {
-      const token = await getDriveToken(driveId)
+      const token = await getFreshToken(driveId)
       await trashFile(token, fileId)
       setTrashed(prev => new Set([...prev, fileId]))
     } catch (err) {
+      const message = err?.message || 'Failed to trash. Try again.'
+      setTrashErrors(prev => ({ ...prev, [fileId]: message }))
       console.error('Trash failed:', err)
     } finally {
       setTrashing(prev => { const s = new Set(prev); s.delete(fileId); return s })
@@ -103,6 +115,8 @@ export default function DriveSearch({ results, drives }) {
                 {matches.map(file => {
                   const isTrashed = trashed.has(file.id)
                   const isTrashing = trashing.has(file.id)
+                  const trashError = trashErrors[file.id]
+                  const canTrash = canTrashFile(file)
                   const modified = new Date(file.modifiedTime).toLocaleDateString('en-GB', {
                     day: 'numeric', month: 'short', year: '2-digit'
                   })
@@ -119,13 +133,23 @@ export default function DriveSearch({ results, drives }) {
                           <span className="text-white/10 text-xs">·</span>
                           <span className="text-xs text-white/20">{modified}</span>
                         </div>
+                        {trashError && (
+                          <p className="text-xs text-red-400/80 mt-0.5 truncate">{trashError}</p>
+                        )}
+                        {!canTrash && !trashError && (
+                          <p className="text-xs text-amber-300/80 mt-0.5 truncate">No permission to move this file to trash.</p>
+                        )}
                       </div>
                       <span className="text-xs font-mono text-white/30 shrink-0 self-start sm:self-auto">{formatBytes(parseInt(file.size || 0))}</span>
                       {!isTrashed ? (
-                        <button disabled={isTrashing} onClick={() => handleTrash(file.id, file.driveId)}
-                          className="text-xs px-2.5 py-1 rounded-lg border border-red-500/25 text-red-400/80 hover:bg-red-500/10 transition-colors disabled:opacity-50 shrink-0 self-start sm:self-auto">
-                          {isTrashing ? '…' : 'Trash'}
-                        </button>
+                        canTrash ? (
+                          <button disabled={isTrashing} onClick={() => handleTrash(file.id, file.driveId)}
+                            className="text-xs px-2.5 py-1 rounded-lg border border-red-500/25 text-red-400/80 hover:bg-red-500/10 transition-colors disabled:opacity-50 shrink-0 self-start sm:self-auto">
+                            {isTrashing ? '…' : trashError ? 'Retry' : 'Trash'}
+                          </button>
+                        ) : (
+                          <span className="text-xs text-amber-300/70 shrink-0 self-start sm:self-auto">No access</span>
+                        )
                       ) : (
                         <span className="text-xs text-white/20 shrink-0">✓</span>
                       )}
