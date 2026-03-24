@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { formatBytes, formatCO2, calculateCarbonKg } from '../lib/carbon'
-import { trashFile, findCrossDriveDuplicates } from '../lib/drive'
+import { trashFile, findCrossDriveDuplicates, canTrashFile } from '../lib/drive'
 import { useDrives } from '../context/DrivesContext'
 
 const TABS = ['Cross-drive dupes', 'Duplicates', 'Old files', 'Large files']
@@ -9,6 +9,7 @@ export default function ScanResults({ results, drives }) {
   const [activeTab, setActiveTab] = useState('Cross-drive dupes')
   const [trashing, setTrashing] = useState(new Set())
   const [trashed, setTrashed] = useState(new Set())
+  const [trashErrors, setTrashErrors] = useState({}) // fileId → error message
   const { refreshDriveToken } = useDrives()
 
   const crossDriveDuplicates = findCrossDriveDuplicates(results)
@@ -26,28 +27,40 @@ export default function ScanResults({ results, drives }) {
     (r.analysis?.largeFiles || []).map(f => ({ ...f, driveId: r.driveId, accountEmail: r.accountEmail }))
   )
 
-  const getDriveToken = async (driveId) => {
+  // Always get a fresh token — refresh if expired or within 2 minutes of expiry.
+  // This prevents stale tokens from causing silent trash failures.
+  const getFreshToken = async (driveId) => {
     const drive = drives.find(d => d.id === driveId)
-    if (!drive) throw new Error('Drive not found')
+    if (!drive) throw new Error('Drive not found — try reconnecting it.')
+
     const expiresAt = new Date(drive.expires_at)
-    if (expiresAt <= new Date()) return refreshDriveToken(drive)
+    const twoMinutesFromNow = new Date(Date.now() + 2 * 60 * 1000)
+
+    // Refresh proactively if token expires within 2 minutes
+    if (expiresAt <= twoMinutesFromNow) {
+      return refreshDriveToken(drive)
+    }
+
     return drive.access_token
   }
 
   const handleTrash = async (fileId, driveId) => {
     setTrashing(prev => new Set([...prev, fileId]))
+    setTrashErrors(prev => { const e = { ...prev }; delete e[fileId]; return e })
+
     try {
-      const token = await getDriveToken(driveId)
+      const token = await getFreshToken(driveId)
       await trashFile(token, fileId)
       setTrashed(prev => new Set([...prev, fileId]))
     } catch (err) {
+      // Show the error inline next to the file row instead of swallowing it
+      const message = err?.message || 'Failed to trash. Try again.'
+      setTrashErrors(prev => ({ ...prev, [fileId]: message }))
       console.error('Trash failed:', err)
     } finally {
       setTrashing(prev => { const s = new Set(prev); s.delete(fileId); return s })
     }
   }
-
-
 
   const counts = {
     'Cross-drive dupes': crossDriveDuplicates.reduce((s, g) => s + g.files.length - 1, 0),
@@ -120,6 +133,7 @@ export default function ScanResults({ results, drives }) {
                           badgeColor={fi === 0 ? 'bg-[#3db274]/10 text-[#3db274]/70' : 'bg-red-500/15 text-red-400'}
                           isTrashed={trashed.has(file.id)}
                           isTrashing={trashing.has(file.id)}
+                          trashError={trashErrors[file.id]}
                           onTrash={() => handleTrash(file.id, file.driveId)} />
                       </div>
                     ))}
@@ -139,7 +153,9 @@ export default function ScanResults({ results, drives }) {
                 </div>
                 {group.slice(1).map(f => (
                   <FileRow key={f.id} file={{ ...f, driveId, accountEmail }} badge="Duplicate" badgeColor="bg-red-500/15 text-red-400"
-                    isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)} onTrash={() => handleTrash(f.id, driveId)} />
+                    isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)}
+                    trashError={trashErrors[f.id]}
+                    onTrash={() => handleTrash(f.id, driveId)} />
                 ))}
               </div>
             ))}
@@ -150,7 +166,9 @@ export default function ScanResults({ results, drives }) {
           allOldFiles.length === 0 ? <Empty text="No files older than 2 years found" /> :
           <div className="divide-y divide-white/3">
             {allOldFiles.map(f => <FileRow key={f.id} file={f} badge="2+ yrs" badgeColor="bg-amber-500/15 text-amber-400"
-              isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)} onTrash={() => handleTrash(f.id, f.driveId)} />)}
+              isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)}
+              trashError={trashErrors[f.id]}
+              onTrash={() => handleTrash(f.id, f.driveId)} />)}
           </div>
         )}
 
@@ -158,7 +176,9 @@ export default function ScanResults({ results, drives }) {
           allLargeFiles.length === 0 ? <Empty text="No unusually large files found" /> :
           <div className="divide-y divide-white/3">
             {allLargeFiles.map(f => <FileRow key={f.id} file={f} badge="Large" badgeColor="bg-blue-500/15 text-blue-400"
-              isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)} onTrash={() => handleTrash(f.id, f.driveId)} />)}
+              isTrashed={trashed.has(f.id)} isTrashing={trashing.has(f.id)}
+              trashError={trashErrors[f.id]}
+              onTrash={() => handleTrash(f.id, f.driveId)} />)}
           </div>
         )}
 
@@ -167,24 +187,35 @@ export default function ScanResults({ results, drives }) {
   )
 }
 
-function FileRow({ file, badge, badgeColor, isTrashed, isTrashing, onTrash }) {
+function FileRow({ file, badge, badgeColor, isTrashed, isTrashing, trashError, onTrash }) {
   const sizeBytes = parseInt(file.size || 0)
+  const canTrash = canTrashFile(file)
   return (
     <div className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 py-3 px-4 sm:px-5 transition-all ${isTrashed ? 'opacity-30' : 'hover:bg-white/2'}`}>
       <div className={`text-xs px-2.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 ${badgeColor}`}>{badge}</div>
       <div className="flex-1 min-w-0">
         <p className="text-xs sm:text-sm text-white/75 truncate">{file.name}</p>
         <p className="text-xs text-white/20 font-mono mt-0.5 truncate">{file.accountEmail}</p>
+        {trashError && (
+          <p className="text-xs text-red-400/80 mt-0.5 truncate">{trashError}</p>
+        )}
+        {!canTrash && !trashError && (
+          <p className="text-xs text-amber-300/80 mt-0.5 truncate">No permission to move this file to trash.</p>
+        )}
       </div>
       <div className="text-left sm:text-right shrink-0">
         <div className="text-xs font-mono text-white/50">{formatBytes(sizeBytes)}</div>
         <div className="text-xs text-[#3db274]/60">{formatCO2(calculateCarbonKg(sizeBytes))}/yr</div>
       </div>
       {!isTrashed ? (
-        <button disabled={isTrashing} onClick={onTrash}
-          className="text-xs px-3 py-1.5 rounded-lg border border-red-500/25 text-red-400/80 hover:bg-red-500/10 transition-colors disabled:opacity-50 shrink-0 self-start sm:self-auto">
-          {isTrashing ? '…' : 'Trash'}
-        </button>
+        canTrash ? (
+          <button disabled={isTrashing} onClick={onTrash}
+            className="text-xs px-3 py-1.5 rounded-lg border border-red-500/25 text-red-400/80 hover:bg-red-500/10 transition-colors disabled:opacity-50 shrink-0 self-start sm:self-auto">
+            {isTrashing ? '…' : trashError ? 'Retry' : 'Trash'}
+          </button>
+        ) : (
+          <span className="text-xs text-amber-300/70 shrink-0 self-start sm:self-auto">No access</span>
+        )
       ) : (
         <span className="text-xs text-white/20 shrink-0">Trashed ✓</span>
       )}
