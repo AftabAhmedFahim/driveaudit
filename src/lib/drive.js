@@ -91,7 +91,9 @@ export async function trashFile(accessToken, fileId) {
     let errorBody = null
     try {
       errorBody = await res.json()
-    } catch (_) {}
+    } catch {
+      // Ignore JSON parsing errors for empty or non-JSON error responses
+    }
     throw new Error(getDriveErrorMessage(res.status, errorBody))
   }
 

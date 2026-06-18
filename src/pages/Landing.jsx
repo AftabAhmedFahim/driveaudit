@@ -60,10 +60,6 @@ const centres = {
   b2: { x: START_X + COL_GAP,   y: ROW_B_Y },
   b3: { x: START_X + COL_GAP*2, y: ROW_B_Y },
 }
-const duplicatePairs = [
-  { from: centres.a1, to: centres.b1, delay: 0.9  },
-  { from: centres.a3, to: centres.b3, delay: 1.1  },
-]
 
 function FileCard({ icon: Icon, isDuplicate, delay, label }) {
   return (
@@ -101,21 +97,6 @@ function FileCard({ icon: Icon, isDuplicate, delay, label }) {
   )
 }
 
-// CSS-only pulse dot — no JS per-frame updates
-function PulseDot({ from, to, delay }) {
-  return (
-    <div
-      className="pulse-dot absolute w-2 h-2 rounded-full bg-emerald-400"
-      style={{
-        left: from.x - 4,
-        top: from.y - 4,
-        '--dx': `${to.x - from.x}px`,
-        '--dy': `${to.y - from.y}px`,
-        animationDelay: `${delay}s`,
-      }}
-    />
-  )
-}
 
 function DriveVisualization() {
   const VW = START_X * 2 + COL_GAP * 2
