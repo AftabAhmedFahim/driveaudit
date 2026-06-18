@@ -73,7 +73,7 @@ export default function DriveSearch({ results, drives }) {
           onChange={e => setQuery(e.target.value)}
           placeholder={hasResults ? 'Search by file name…' : 'Scan drives first to search…'}
           disabled={!hasResults}
-          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#3db274]/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/8 text-white text-sm placeholder-white/40 focus:outline-none focus:border-brand-light/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         />
         {query && (
           <button onClick={() => setQuery('')}
@@ -85,18 +85,18 @@ export default function DriveSearch({ results, drives }) {
 
       {!hasResults && (
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-white/15 text-xs text-center">Scan at least one drive<br />to enable file search</p>
+          <p className="text-white/40 text-xs text-center">Scan at least one drive<br />to enable file search</p>
         </div>
       )}
 
       {hasResults && query.length === 0 && (
         <div className="flex-1 flex items-center justify-center">
-          <p className="text-white/15 text-xs text-center">Type to search across<br />all connected drives</p>
+          <p className="text-white/40 text-xs text-center">Type to search across<br />all connected drives</p>
         </div>
       )}
 
       {hasResults && query.length === 1 && (
-        <p className="text-xs text-white/20 text-center py-4">Type at least 2 characters…</p>
+        <p className="text-xs text-white/40 text-center py-4">Type at least 2 characters…</p>
       )}
 
       {hasResults && query.length >= 2 && (
@@ -107,7 +107,7 @@ export default function DriveSearch({ results, drives }) {
             </div>
           ) : (
             <>
-              <p className="text-xs text-white/25 mb-2">
+              <p className="text-xs text-white/40 mb-2">
                 {matches.length} result{matches.length !== 1 ? 's' : ''}
                 {matches.length === 50 ? ' (top 50)' : ''}
               </p>
@@ -123,15 +123,15 @@ export default function DriveSearch({ results, drives }) {
 
                   return (
                     <div key={`${file.driveId}-${file.id}`}
-                      className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 py-2.5 px-3 rounded-xl transition-all ${isTrashed ? 'opacity-30' : 'hover:bg-white/4'}`}>
+                      className={`flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 py-2.5 px-3 rounded-xl transition-all ${isTrashed ? 'opacity-30' : 'hover:bg-white/5'}`}>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs text-white/80 truncate">
                           <HighlightMatch text={file.name} query={query} />
                         </p>
                         <div className="flex items-center flex-wrap gap-1.5 mt-0.5">
-                          <span className="text-xs text-[#3db274]/60 truncate max-w-[180px]">{file.accountEmail}</span>
+                          <span className="text-xs text-brand-light/60 truncate max-w-[180px]">{file.accountEmail}</span>
                           <span className="text-white/10 text-xs">·</span>
-                          <span className="text-xs text-white/20">{modified}</span>
+                          <span className="text-xs text-white/40">{modified}</span>
                         </div>
                         {trashError && (
                           <p className="text-xs text-red-400/80 mt-0.5 truncate">{trashError}</p>
@@ -140,7 +140,7 @@ export default function DriveSearch({ results, drives }) {
                           <p className="text-xs text-amber-300/80 mt-0.5 truncate">No permission to move this file to trash.</p>
                         )}
                       </div>
-                      <span className="text-xs font-mono text-white/30 shrink-0 self-start sm:self-auto">{formatBytes(parseInt(file.size || 0))}</span>
+                      <span className="text-xs font-mono text-white/50 shrink-0 self-start sm:self-auto">{formatBytes(parseInt(file.size || 0))}</span>
                       {!isTrashed ? (
                         canTrash ? (
                           <button disabled={isTrashing} onClick={() => handleTrash(file.id, file.driveId)}
@@ -151,7 +151,7 @@ export default function DriveSearch({ results, drives }) {
                           <span className="text-xs text-amber-300/70 shrink-0 self-start sm:self-auto">No access</span>
                         )
                       ) : (
-                        <span className="text-xs text-white/20 shrink-0">✓</span>
+                        <span className="text-xs text-white/40 shrink-0">✓</span>
                       )}
                     </div>
                   )
@@ -172,7 +172,7 @@ function HighlightMatch({ text, query }) {
   return (
     <>
       {text.slice(0, idx)}
-      <span className="text-[#3db274] font-medium">{text.slice(idx, idx + query.length)}</span>
+      <span className="text-brand-light font-medium">{text.slice(idx, idx + query.length)}</span>
       {text.slice(idx + query.length)}
     </>
   )

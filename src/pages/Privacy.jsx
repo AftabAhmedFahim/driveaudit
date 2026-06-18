@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom'
 
 export default function Privacy() {
   return (
-    <div className="w-full min-h-screen bg-[#0a0f0d] text-white" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
-      <nav className="w-full border-b border-white/5 bg-[#0a0f0d]/90 sticky top-0 z-50">
+    <div className="w-full min-h-screen bg-black text-white" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
+      <nav className="w-full border-b border-white/5 bg-black/90 sticky top-0 z-50">
         <div className="w-full px-6 md:px-10 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <img src="/logo.png" alt="DriveAudit" className="h-8 w-auto" />
             <span className="text-xl font-bold" style={{ fontFamily: 'Sreda, sans-serif' }}>DriveAudit</span>
           </Link>
-          <Link to="/" className="text-sm text-white/40 hover:text-white transition-colors">← Back to home</Link>
+          <Link to="/" className="text-sm text-white/60 hover:text-white transition-colors">← Back to home</Link>
         </div>
       </nav>
 
@@ -18,7 +18,7 @@ export default function Privacy() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
 
           <h1 className="text-4xl font-bold mb-2" style={{ fontFamily: 'Sreda, sans-serif' }}>Privacy Policy</h1>
-          <p className="text-white/30 text-sm mb-12">Last updated: March 2026</p>
+          <p className="text-white/50 text-sm mb-12">Last updated: March 2026</p>
 
           <div className="space-y-10 text-white/70 leading-relaxed">
 
@@ -38,7 +38,7 @@ export default function Privacy() {
                   'The ability to move files to your Google Drive trash',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#3db274] mt-1 shrink-0">→</span>
+                    <span className="text-brand-light mt-1 shrink-0">→</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -55,7 +55,7 @@ export default function Privacy() {
                   'We never use your data for advertising purposes',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#3db274] mt-1 shrink-0">✓</span>
+                    <span className="text-brand-light mt-1 shrink-0">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -72,7 +72,7 @@ export default function Privacy() {
                   'Basic account metadata (connected Drive email addresses)',
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#3db274] mt-1 shrink-0">→</span>
+                    <span className="text-brand-light mt-1 shrink-0">→</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -82,7 +82,7 @@ export default function Privacy() {
 
             <section>
               <h2 className="text-xl font-semibold text-white mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>5. Google API usage</h2>
-              <p>DriveAudit's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="text-[#3db274] hover:text-[#4dc785] transition-colors">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+              <p>DriveAudit's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" className="text-brand-light hover:text-brand transition-colors">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
             </section>
 
             <section>
@@ -107,7 +107,7 @@ export default function Privacy() {
 
             <section>
               <h2 className="text-xl font-semibold text-white mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>10. Contact</h2>
-              <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:aftabfahim.official@gmail.com" className="text-[#3db274] hover:text-[#4dc785] transition-colors">aftabfahim.official@gmail.com</a></p>
+              <p>If you have any questions about this Privacy Policy, please contact us at: <a href="mailto:aftabfahim.official@gmail.com" className="text-brand-light hover:text-brand transition-colors">aftabfahim.official@gmail.com</a></p>
             </section>
 
           </div>
@@ -120,7 +120,7 @@ export default function Privacy() {
             <img src="/logo.png" alt="DriveAudit" className="h-6 w-auto" />
             <span className="text-sm font-bold" style={{ fontFamily: 'Sreda, sans-serif' }}>DriveAudit</span>
           </div>
-          <p className="text-xs text-white/20">© 2026 DriveAudit</p>
+          <p className="text-xs text-white/40">© 2026 DriveAudit</p>
         </div>
       </footer>
     </div>

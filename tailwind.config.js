@@ -10,6 +10,12 @@ export default {
         sans: ['"SFProDisplay"', 'sans-serif'],
       },
       colors: {
+        brand: {
+          DEFAULT: '#2db96e', // Vibrant green used for buttons and main fills
+          hover: '#28a562',   // Darker green for hover states
+          light: '#3db274',   // Lighter green for text and icons
+          dark: '#2d8a5a',    // Dark forest green for gradients
+        },
         forest: {
           50:  '#f0faf4',
           100: '#d6f2e0',

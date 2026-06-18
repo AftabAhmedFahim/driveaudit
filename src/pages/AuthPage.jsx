@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
-import { Mail, Lock, User } from 'lucide-react'
+import { Mail, Lock } from 'lucide-react'
 
 // ─── FloatingInput ────────────────────────────────────────────────────────────
 // A controlled input with a label that floats above when focused or filled.
@@ -50,46 +50,7 @@ function FloatingInput({ id, label, type = 'text', value, onChange, placeholder,
   )
 }
 
-// ─── Uncontrolled FloatingInput (for the name field which has no value/onChange) ──
-function FloatingInputUncontrolled({ id, label, type = 'text', placeholder, icon: Icon }) {
-  const [focused, setFocused] = useState(false)
-  const [val, setVal] = useState('')
-  const lifted = focused || val.length > 0
 
-  return (
-    <div className="relative">
-      <Icon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 pointer-events-none z-10" />
-
-      <label
-        htmlFor={id}
-        className="absolute left-10 pointer-events-none transition-all duration-200 z-10"
-        style={{
-          top:       lifted ? '6px'   : '50%',
-          transform: lifted ? 'none'  : 'translateY(-50%)',
-          fontSize:  lifted ? '10px'  : '13px',
-          color:     lifted ? (focused ? '#3db274' : 'rgba(255,255,255,0.35)') : 'rgba(255,255,255,0.25)',
-          lineHeight: 1,
-        }}
-      >
-        {label}
-      </label>
-
-      <input
-        id={id}
-        type={type}
-        value={val}
-        onChange={e => setVal(e.target.value)}
-        placeholder={focused ? placeholder : ''}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        className="w-full pl-10 pr-4 pt-5 pb-2 bg-white/5 border rounded-xl text-white text-sm focus:outline-none transition-colors"
-        style={{
-          borderColor: focused ? 'rgba(61,178,116,0.5)' : 'rgba(255,255,255,0.08)',
-        }}
-      />
-    </div>
-  )
-}
 
 export default function AuthPage({ mode = 'login' }) {
   const [isSignUp, setIsSignUp] = useState(mode === 'signup')
@@ -123,19 +84,19 @@ export default function AuthPage({ mode = 'login' }) {
   }
 
   return (
-    <div className="w-full min-h-screen bg-[#0a0f0d] text-white flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
+    <div className="w-full min-h-screen bg-black text-white flex items-center justify-center p-4 sm:p-6 relative overflow-hidden"
       style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
 
       {/* Animated background blobs */}
       <motion.div
         animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-        className="absolute -top-32 -right-32 sm:-top-40 sm:-right-40 w-64 h-64 sm:w-80 sm:h-80 bg-[#3db274]/8 rounded-full blur-3xl pointer-events-none"
+        className="absolute -top-32 -right-32 sm:-top-40 sm:-right-40 w-64 h-64 sm:w-80 sm:h-80 bg-brand-light/8 rounded-full blur-3xl pointer-events-none"
       />
       <motion.div
         animate={{ scale: [1.2, 1, 1.2], rotate: [90, 0, 90] }}
         transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
-        className="absolute -bottom-32 -left-32 sm:-bottom-40 sm:-left-40 w-64 h-64 sm:w-80 sm:h-80 bg-[#3db274]/8 rounded-full blur-3xl pointer-events-none"
+        className="absolute -bottom-32 -left-32 sm:-bottom-40 sm:-left-40 w-64 h-64 sm:w-80 sm:h-80 bg-brand-light/8 rounded-full blur-3xl pointer-events-none"
       />
 
       <div className="w-full max-w-md relative z-10">
@@ -155,8 +116,8 @@ export default function AuthPage({ mode = 'login' }) {
           {done ? (
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
               className="bg-white/3 border border-white/8 rounded-2xl p-6 sm:p-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-[#3db274]/15 flex items-center justify-center mx-auto mb-4">
-                <span className="text-[#3db274] text-2xl">✓</span>
+              <div className="w-14 h-14 rounded-full bg-brand-light/15 flex items-center justify-center mx-auto mb-4">
+                <span className="text-brand-light text-2xl">✓</span>
               </div>
               <h2 className="text-xl font-semibold mb-2" style={{ fontFamily: 'Sreda, sans-serif' }}>
                 Check your email
@@ -166,7 +127,7 @@ export default function AuthPage({ mode = 'login' }) {
               </p>
               <button
                 onClick={() => { setDone(false); setIsSignUp(false) }}
-                className="mt-6 text-[#3db274] text-sm hover:text-[#4dc785] transition-colors"
+                className="mt-6 text-brand-light text-sm hover:text-emerald-400 transition-colors"
               >
                 Back to sign in
               </button>
@@ -179,7 +140,7 @@ export default function AuthPage({ mode = 'login' }) {
                 <button
                   onClick={() => setIsSignUp(false)}
                   className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                    !isSignUp ? 'bg-[#3db274] text-white shadow' : 'text-white/40 hover:text-white/70'
+                    !isSignUp ? 'bg-brand text-white shadow' : 'text-white/40 hover:text-white/70'
                   }`}
                 >
                   Sign in
@@ -187,7 +148,7 @@ export default function AuthPage({ mode = 'login' }) {
                 <button
                   onClick={() => setIsSignUp(true)}
                   className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                    isSignUp ? 'bg-[#3db274] text-white shadow' : 'text-white/40 hover:text-white/70'
+                    isSignUp ? 'bg-brand text-white shadow' : 'text-white/40 hover:text-white/70'
                   }`}
                 >
                   Sign up
@@ -195,24 +156,6 @@ export default function AuthPage({ mode = 'login' }) {
               </div>
 
               <form onSubmit={handle} className="space-y-4">
-                <AnimatePresence>
-                  {isSignUp && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                    >
-                      <FloatingInputUncontrolled
-                        id="name"
-                        label="Full name"
-                        type="text"
-                        placeholder="Aftab Ahmed"
-                        icon={User}
-                      />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
                 <FloatingInput
                   id="email"
                   label="Email"
@@ -249,7 +192,7 @@ export default function AuthPage({ mode = 'login' }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-xl bg-[#3db274] hover:bg-[#2d8a5a] text-white font-medium text-sm transition-all hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed mt-2 shadow-lg shadow-[#3db274]/20"
+                  className="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-medium text-sm transition-all hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed mt-2 shadow-lg shadow-brand/20"
                 >
                   {loading ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
                 </button>

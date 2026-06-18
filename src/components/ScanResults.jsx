@@ -73,9 +73,9 @@ export default function ScanResults({ results, drives }) {
     <div className="rounded-2xl bg-white/2 border border-white/5 overflow-hidden">
 
       {crossDriveSavings > 0 && (
-        <div className="px-4 sm:px-6 py-3 bg-[#3db274]/8 border-b border-[#3db274]/15 flex items-start sm:items-center flex-wrap gap-2 sm:gap-3">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#3db274] animate-pulse shrink-0" />
-          <p className="text-xs sm:text-sm text-[#3db274]/80">
+        <div className="px-4 sm:px-6 py-3 bg-brand/8 border-b border-brand/15 flex items-start sm:items-center flex-wrap gap-2 sm:gap-3">
+          <div className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse shrink-0" />
+          <p className="text-xs sm:text-sm text-brand-light/80">
             <span className="font-medium text-white">Cross-drive scan found </span>
             {formatBytes(crossDriveSavings)} reclaimable across your accounts.
           </p>
@@ -87,19 +87,19 @@ export default function ScanResults({ results, drives }) {
         {TABS.map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
             className={`px-4 sm:px-6 py-3 sm:py-3.5 text-sm font-medium transition-colors relative whitespace-nowrap flex items-center gap-2 ${
-              activeTab === tab ? 'text-white' : 'text-white/25 hover:text-white/50'
+              activeTab === tab ? 'text-white' : 'text-white/45 hover:text-white/60'
             }`}>
-            {tab === 'Cross-drive dupes' && <span className="text-[#3db274]/60 text-xs">⬡</span>}
+            {tab === 'Cross-drive dupes' && <span className="text-brand-light/60 text-xs">⬡</span>}
             {tab}
             {counts[tab] > 0 && (
               <span className={`text-xs px-2 py-0.5 rounded-full ${
-                activeTab === tab ? 'bg-[#3db274]/20 text-[#3db274]' : 'bg-white/5 text-white/25'
+                activeTab === tab ? 'bg-brand-light/20 text-brand-light' : 'bg-white/5 text-white/45'
               }`}>
                 {counts[tab]}
               </span>
             )}
             {activeTab === tab && (
-              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#3db274] rounded-full" />
+              <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-brand rounded-full" />
             )}
           </button>
         ))}
@@ -118,7 +118,7 @@ export default function ScanResults({ results, drives }) {
               {crossDriveDuplicates.map((group, gi) => (
                 <div key={gi} className="border border-white/5 rounded-xl overflow-hidden">
                   <div className="px-4 sm:px-5 py-2.5 bg-white/2 flex items-start sm:items-center justify-between gap-2">
-                    <span className="text-xs text-white/30">
+                    <span className="text-xs text-white/50">
                       {group.files.length} copies across {new Set(group.files.map(f => f.driveId)).size} drives
                     </span>
                     <span className="text-xs text-amber-400 font-mono">{formatBytes(group.reclaimableBytes)} reclaimable</span>
@@ -127,10 +127,10 @@ export default function ScanResults({ results, drives }) {
                     .sort((a, b) => new Date(b.modifiedTime) - new Date(a.modifiedTime))
                     .map((file, fi) => (
                       <div key={file.id}>
-                        {fi === 0 && <div className="px-4 sm:px-5 pt-2"><span className="text-xs text-[#3db274]/60">Keep (most recent)</span></div>}
+                        {fi === 0 && <div className="px-4 sm:px-5 pt-2"><span className="text-xs text-brand-light/60">Keep (most recent)</span></div>}
                         <FileRow file={file}
                           badge={fi === 0 ? 'Keep' : 'Duplicate'}
-                          badgeColor={fi === 0 ? 'bg-[#3db274]/10 text-[#3db274]/70' : 'bg-red-500/15 text-red-400'}
+                          badgeColor={fi === 0 ? 'bg-brand-light/10 text-brand-light/70' : 'bg-red-500/15 text-red-400'}
                           isTrashed={trashed.has(file.id)}
                           isTrashing={trashing.has(file.id)}
                           trashError={trashErrors[file.id]}
@@ -149,7 +149,7 @@ export default function ScanResults({ results, drives }) {
             {allDuplicateGroups.map(({ group, driveId, accountEmail }, gi) => (
               <div key={gi} className="border border-white/5 rounded-xl overflow-hidden">
                 <div className="px-4 sm:px-5 py-2 bg-white/2">
-                  <span className="text-xs text-white/25">{group.length} copies · {accountEmail}</span>
+                  <span className="text-xs text-white/45">{group.length} copies · {accountEmail}</span>
                 </div>
                 {group.slice(1).map(f => (
                   <FileRow key={f.id} file={{ ...f, driveId, accountEmail }} badge="Duplicate" badgeColor="bg-red-500/15 text-red-400"
@@ -195,7 +195,7 @@ function FileRow({ file, badge, badgeColor, isTrashed, isTrashing, trashError, o
       <div className={`text-xs px-2.5 py-1 rounded-full font-medium whitespace-nowrap shrink-0 ${badgeColor}`}>{badge}</div>
       <div className="flex-1 min-w-0">
         <p className="text-xs sm:text-sm text-white/75 truncate">{file.name}</p>
-        <p className="text-xs text-white/20 font-mono mt-0.5 truncate">{file.accountEmail}</p>
+        <p className="text-xs text-white/40 font-mono mt-0.5 truncate">{file.accountEmail}</p>
         {trashError && (
           <p className="text-xs text-red-400/80 mt-0.5 truncate">{trashError}</p>
         )}
@@ -205,7 +205,7 @@ function FileRow({ file, badge, badgeColor, isTrashed, isTrashing, trashError, o
       </div>
       <div className="text-left sm:text-right shrink-0">
         <div className="text-xs font-mono text-white/50">{formatBytes(sizeBytes)}</div>
-        <div className="text-xs text-[#3db274]/60">{formatCO2(calculateCarbonKg(sizeBytes))}/yr</div>
+        <div className="text-xs text-brand-light/60">{formatCO2(calculateCarbonKg(sizeBytes))}/yr</div>
       </div>
       {!isTrashed ? (
         canTrash ? (
@@ -217,7 +217,7 @@ function FileRow({ file, badge, badgeColor, isTrashed, isTrashing, trashError, o
           <span className="text-xs text-amber-300/70 shrink-0 self-start sm:self-auto">No access</span>
         )
       ) : (
-        <span className="text-xs text-white/20 shrink-0">Trashed ✓</span>
+        <span className="text-xs text-white/40 shrink-0">Trashed ✓</span>
       )}
     </div>
   )
@@ -227,8 +227,8 @@ function Empty({ text, sub, icon }) {
   return (
     <div className="py-10 sm:py-16 px-4 text-center">
       {icon && <div className="text-2xl mb-3 opacity-15">{icon}</div>}
-      <p className="text-white/20 text-sm">{text}</p>
-      {sub && <p className="text-white/10 text-xs mt-1">{sub}</p>}
+      <p className="text-white/40 text-sm">{text}</p>
+      {sub && <p className="text-white/30 text-xs mt-1">{sub}</p>}
     </div>
   )
 }
