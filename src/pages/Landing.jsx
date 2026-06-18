@@ -38,8 +38,8 @@ function TypewriterCredit() {
       className="inline-flex items-center gap-1.5 group"
       aria-label="Developed by Aftab Ahmed Fahim — GitHub"
     >
-      <span className="text-sm text-white/30">Developed by</span>
-      <span className="text-sm text-[#3db274] font-medium group-hover:text-[#4dc785] transition-colors">
+      <span className="text-sm text-white/50">Developed by</span>
+      <span className="text-sm text-brand-light font-medium group-hover:text-brand-hover transition-colors">
         {typedName}
         <span className="inline-block w-px h-[0.9em] ml-0.5 bg-current align-middle animate-pulse" />
       </span>
@@ -334,7 +334,7 @@ export default function Landing() {
   }, [showIntro])
 
   return (
-    <div className="w-full min-h-screen bg-[#0a0f0d] text-white overflow-x-hidden" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
+    <div className="w-full min-h-screen bg-black text-white overflow-x-hidden" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
 
       <AnimatePresence>
         {showIntro && (
@@ -342,7 +342,7 @@ export default function Landing() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ y: '-100%', transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } }}
-            className="fixed inset-0 z-[100] bg-[#0a0f0d] flex items-center justify-center"
+            className="fixed inset-0 z-[100] bg-black flex items-center justify-center"
           >
             <motion.div
               initial={{ opacity: 0, y: 12, scale: 0.97 }}
@@ -365,7 +365,7 @@ export default function Landing() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className={showIntro ? 'pointer-events-none select-none' : ''}
       >
-        <nav className="w-full border-b border-white/5 bg-[#0a0f0d]/90 sticky top-0 z-50">
+        <nav className="w-full border-b border-white/5 bg-black/90 sticky top-0 z-50">
           <div className="w-full px-4 sm:px-6 lg:px-10 py-3 sm:py-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <img src="/logo.png" alt="DriveAudit" className="h-8 w-auto" />
@@ -373,13 +373,13 @@ export default function Landing() {
             </div>
             <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
               {user ? (
-                <Link to="/dashboard" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors btn-shine">
+                <Link to="/dashboard" className="px-4 sm:px-5 py-2 rounded-full bg-brand hover:bg-brand-hover text-white text-xs sm:text-sm font-medium transition-colors btn-shine">
                   Go to dashboard
                 </Link>
               ) : (
                 <>
                   <Link to="/login" className="text-xs sm:text-sm text-white/50 hover:text-white transition-colors px-3 py-2">Sign in</Link>
-                  <Link to="/signup" className="px-4 sm:px-5 py-2 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs sm:text-sm font-medium transition-colors btn-shine">
+                  <Link to="/signup" className="px-4 sm:px-5 py-2 rounded-full bg-brand hover:bg-brand-hover text-white text-xs sm:text-sm font-medium transition-colors btn-shine">
                     Get started free
                   </Link>
                 </>
@@ -408,7 +408,7 @@ export default function Landing() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-base sm:text-lg text-white/40 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed"
+            className="text-base sm:text-lg text-white/60 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed"
           >
             Connect all your Google Drive accounts. Find duplicates across every one.
             See the real CO₂ cost of your digital clutter — and delete it in one click.
@@ -420,7 +420,7 @@ export default function Landing() {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="flex items-center justify-center gap-4 flex-wrap"
           >
-            <Link to="/signup" className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-medium transition-colors shadow-lg shadow-[#3db274]/20 btn-shine">
+            <Link to="/signup" className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-brand hover:bg-brand-hover text-white font-medium transition-colors shadow-lg shadow-brand/20 btn-shine">
               <Zap className="w-4 h-4" />
               Audit your drives free
             </Link>
@@ -436,11 +436,11 @@ export default function Landing() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12 sm:mt-16 lg:mt-20 max-w-5xl mx-auto"
           >
             {stats.map((s, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-white/3 border border-white/5">
-                <div className="text-3xl font-bold text-[#3db274] mb-1" style={{ fontFamily: 'Sreda, sans-serif' }}>
+              <div key={i} className="p-5 rounded-2xl bg-white/5 border border-white/5">
+                <div className="text-3xl font-bold text-brand-light mb-1" style={{ fontFamily: 'Sreda, sans-serif' }}>
                   <CountingNumber from={s.from} to={s.to} suffix={s.suffix} prefix={s.prefix || ''} decimals={s.decimals} introComplete={!showIntro} />
                 </div>
-                <div className="text-xs text-white/30 leading-relaxed">{s.label}</div>
+                <div className="text-xs text-white/50 leading-relaxed">{s.label}</div>
               </div>
             ))}
           </motion.div>
@@ -469,15 +469,15 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-6 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/30 transition-colors group"
+                className="p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-brand/30 transition-colors group"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#3db274]/10 flex items-center justify-center text-[#3db274] mb-4 group-hover:bg-[#3db274]/20 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-brand-light/10 flex items-center justify-center text-brand-light mb-4 group-hover:bg-brand-light/20 transition-colors">
                   <f.icon className="w-5 h-5" />
                 </div>
                 <h3 className="font-semibold mb-2 text-sm">
                   <TypeText text={f.title} speed={28} cardDelay={i * 0.1 + 0.5} />
                 </h3>
-                <p className="text-xs text-white/40 leading-relaxed">
+                <p className="text-xs text-white/60 leading-relaxed">
                   <TypeText text={f.desc} speed={12} cardDelay={i * 0.1 + 0.9} />
                 </p>
               </motion.div>
@@ -494,13 +494,13 @@ export default function Landing() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-6 sm:p-8 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/20 transition-colors"
+                className="p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/5 hover:border-brand/20 transition-colors"
               >
-                <e.icon className="w-10 h-10 text-[#3db274] mb-4" />
+                <e.icon className="w-10 h-10 text-brand-light mb-4" />
                 <h3 className="text-xl font-semibold mb-3" style={{ fontFamily: 'Sreda, sans-serif' }}>
                   <TypeText text={e.title} speed={28} cardDelay={i * 0.1 + 0.5} />
                 </h3>
-                <p className="text-white/40 text-sm leading-relaxed">
+                <p className="text-white/60 text-sm leading-relaxed">
                   <TypeText text={e.desc} speed={12} cardDelay={i * 0.1 + 0.9} />
                 </p>
               </motion.div>
@@ -513,16 +513,16 @@ export default function Landing() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="w-full rounded-3xl bg-gradient-to-br from-[#3db274]/15 to-[#2d8a5a]/5 border border-[#3db274]/20 p-6 sm:p-10 lg:p-14 text-center"
+            className="w-full rounded-3xl bg-gradient-to-br from-brand-light/15 to-brand-dark/5 border border-brand-light/20 p-6 sm:p-10 lg:p-14 text-center"
           >
-            <Globe className="w-14 h-14 mx-auto mb-6 text-[#3db274] opacity-80" />
+            <Globe className="w-14 h-14 mx-auto mb-6 text-brand-light opacity-80" />
             <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ fontFamily: 'Sreda, sans-serif' }}>
               Ready to make an impact?
             </h2>
-            <p className="text-white/40 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
+            <p className="text-white/60 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
               Join users reducing their digital carbon footprint while reclaiming storage space.
             </p>
-            <Link to="/signup" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white font-semibold transition-colors shadow-lg shadow-[#3db274]/20 btn-shine">
+            <Link to="/signup" className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold transition-colors shadow-lg shadow-brand/20 btn-shine">
               <Zap className="w-4 h-4" />
               Get started free
             </Link>
@@ -536,10 +536,10 @@ export default function Landing() {
               <span className="text-xl font-bold" style={{ fontFamily: 'Sreda, sans-serif' }}>DriveAudit</span>
             </div>
             <div className="flex items-center gap-6">
-              <Link to="/privacy" className="text-xs text-white/30 hover:text-white/60 transition-colors">
+              <Link to="/privacy" className="text-xs text-white/50 hover:text-white/80 transition-colors">
                 Privacy Policy
               </Link>
-              <p className="text-xs text-white/20">© 2026 DriveAudit</p>
+              <p className="text-xs text-white/40">© 2026 DriveAudit</p>
             </div>
           </div>
         </footer>

@@ -12,8 +12,8 @@ const Privacy       = lazy(() => import('./pages/Privacy'))
 
 function PageFallback() {
   return (
-    <div className="w-full min-h-screen bg-[#0a0f0d] flex items-center justify-center">
-      <div className="w-6 h-6 rounded-full border-2 border-[#3db274] border-t-transparent animate-spin" />
+    <div className="w-full min-h-screen bg-black flex items-center justify-center">
+      <div className="w-6 h-6 rounded-full border-2 border-brand-light border-t-transparent animate-spin" />
     </div>
   )
 }

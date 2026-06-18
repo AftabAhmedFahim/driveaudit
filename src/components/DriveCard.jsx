@@ -57,11 +57,11 @@ export default function DriveCard({ drive, scanning, onScanStart, onScanComplete
 
   if (compact) {
     return (
-      <div className={`p-3 rounded-xl border transition-all group ${scanned ? 'border-[#3db274]/30 bg-[#3db274]/5' : 'border-white/5 bg-white/2 hover:border-white/10'}`}>
+      <div className={`p-3 rounded-xl border transition-all group ${scanned ? 'border-brand/30 bg-brand/5' : 'border-white/5 bg-white/5 hover:border-white/10'}`}>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-6 h-6 rounded-lg bg-[#3db274]/10 flex items-center justify-center shrink-0">
-              <Cloud className="w-3.5 h-3.5 text-[#3db274]" />
+            <div className="w-6 h-6 rounded-lg bg-brand-light/10 flex items-center justify-center shrink-0">
+              <Cloud className="w-3.5 h-3.5 text-brand-light" />
             </div>
             <p className="text-xs text-white/70 truncate">{drive.account_email}</p>
           </div>
@@ -75,9 +75,9 @@ export default function DriveCard({ drive, scanning, onScanStart, onScanComplete
           <div className="mb-2">
             <div className="h-1 bg-white/5 rounded-full overflow-hidden">
               <motion.div initial={{ width: 0 }} animate={{ width: `${usedPct}%` }} transition={{ duration: 0.8 }}
-                className="h-full rounded-full bg-gradient-to-r from-[#3db274] to-[#2d8a5a]" />
+                className="h-full rounded-full bg-gradient-to-r from-brand-light to-brand-dark animate-gradient-flow-green" />
             </div>
-            <p className="text-xs text-white/20 mt-1">{formatBytes(usedBytes)} used</p>
+            <p className="text-xs text-white/40 mt-1">{formatBytes(usedBytes)} used</p>
           </div>
         )}
 
@@ -87,13 +87,13 @@ export default function DriveCard({ drive, scanning, onScanStart, onScanComplete
           <div>
             <div className="h-0.5 rounded-full bg-white/5 overflow-hidden mb-1">
               <motion.div animate={{ x: ['-100%', '200%'] }} transition={{ duration: 1.2, repeat: Infinity }}
-                className="h-full w-1/3 bg-gradient-to-r from-transparent via-[#3db274] to-transparent" />
+                className="h-full w-1/3 bg-gradient-to-r from-transparent via-brand-light to-transparent" />
             </div>
-            <p className="text-xs text-white/25">{progress}</p>
+            <p className="text-xs text-white/40">{progress}</p>
           </div>
         ) : (
           <button onClick={runScan}
-            className="w-full py-1.5 rounded-lg border border-[#3db274]/20 text-[#3db274] text-xs hover:bg-[#3db274]/10 transition-all flex items-center justify-center gap-1.5">
+            className="w-full py-1.5 rounded-lg border border-brand/20 text-brand-light text-xs hover:bg-brand/10 transition-all flex items-center justify-center gap-1.5">
             <ScanLine className="w-3 h-3" />
             {scanned ? 'Re-scan' : 'Scan'}
           </button>
@@ -103,15 +103,15 @@ export default function DriveCard({ drive, scanning, onScanStart, onScanComplete
   }
 
   return (
-    <motion.div whileHover={{ y: -4 }} className="p-5 rounded-2xl bg-white/3 border border-white/5 hover:border-[#3db274]/30 transition-all group">
+    <motion.div whileHover={{ y: -4 }} className="p-5 rounded-2xl bg-white/5 border border-white/5 hover:border-brand/30 transition-all group">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#3db274]/10 flex items-center justify-center">
-            <Cloud className="w-5 h-5 text-[#3db274]" />
+          <div className="w-10 h-10 rounded-xl bg-brand-light/10 flex items-center justify-center">
+            <Cloud className="w-5 h-5 text-brand-light" />
           </div>
           <div>
             <div className="font-medium text-sm text-white">{drive.account_email}</div>
-            <div className="text-xs text-white/25 mt-0.5">Google Drive</div>
+            <div className="text-xs text-white/40 mt-0.5">Google Drive</div>
           </div>
         </div>
         <button onClick={() => disconnectDrive(drive.id)}
@@ -122,13 +122,13 @@ export default function DriveCard({ drive, scanning, onScanStart, onScanComplete
 
       {quota && (
         <div className="mb-4 space-y-1.5">
-          <div className="flex justify-between text-xs text-white/30">
+          <div className="flex justify-between text-xs text-white/50">
             <span>Storage</span>
             <span>{formatBytes(usedBytes)} / {formatBytes(totalBytes)}</span>
           </div>
           <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
             <motion.div initial={{ width: 0 }} animate={{ width: `${usedPct}%` }} transition={{ duration: 0.8 }}
-              className="h-full rounded-full bg-gradient-to-r from-[#3db274] to-[#2d8a5a]" />
+              className="h-full rounded-full bg-gradient-to-r from-brand-light to-brand-dark animate-gradient-flow-green" />
           </div>
         </div>
       )}
@@ -139,21 +139,21 @@ export default function DriveCard({ drive, scanning, onScanStart, onScanComplete
         <div className="space-y-2">
           <div className="h-1 rounded-full bg-white/5 overflow-hidden">
             <motion.div animate={{ x: ['-100%', '200%'] }} transition={{ duration: 1.2, repeat: Infinity }}
-              className="h-full w-1/3 bg-gradient-to-r from-transparent via-[#3db274] to-transparent" />
+              className="h-full w-1/3 bg-gradient-to-r from-transparent via-brand-light to-transparent" />
           </div>
-          <p className="text-xs text-white/25">{progress}</p>
+          <p className="text-xs text-white/40">{progress}</p>
         </div>
       ) : (
         <button onClick={runScan}
-          className="w-full py-2.5 rounded-xl border border-[#3db274]/20 text-[#3db274] text-sm hover:bg-[#3db274]/10 transition-all flex items-center justify-center gap-2">
+          className="w-full py-2.5 rounded-xl border border-brand/20 text-brand-light text-sm hover:bg-brand/10 transition-all flex items-center justify-center gap-2">
           <ScanLine className="w-4 h-4" />
           Scan this drive
         </button>
       )}
 
       <div className="flex items-center gap-1.5 mt-3">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#3db274]" />
-        <span className="text-xs text-white/20">Connected</span>
+        <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+        <span className="text-xs text-white/40">Connected</span>
       </div>
     </motion.div>
   )

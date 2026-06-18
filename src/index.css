@@ -62,27 +62,6 @@
   100% { background-position: 0% 50%; }
 }
 
-/* Global black overrides for the app's dark base backgrounds */
-.bg-\[\#0a0f0d\],
-.bg-\[\#0a0f0d\]\/90 {
-  background-color: #000 !important;
-  background-image: none !important;
-}
-
-/* Keep green text static */
-:not(svg)[class*='text-[#3db274']:not(.hero-clear-gradient):not(.heading-gradient) {
-  background-image: none !important;
-  animation: none !important;
-  color: #3db274 !important;
-  -webkit-text-fill-color: currentColor !important;
-}
-
-/* ── Solid fill reset for all .bg-[#3db274] elements ── */
-.bg-\[\#3db274\] {
-  background-image: none !important;
-  background-color: #2db96e !important;
-  animation: none !important;
-}
 
 /* ── Rotating conic border button ── */
 @property --conic-angle {
@@ -137,9 +116,9 @@
   background-color: #28a562;
 }
 
-/* Animate existing green gradient surfaces from Tailwind classes */
-[class*='from-[#3db274'] {
-  background-size: 180% 100% !important;
+/* Animate green gradient surfaces */
+.animate-gradient-flow-green {
+  background-size: 180% 100%;
   animation: gradientFlowX 9s linear infinite;
   will-change: background-position;
   transform: translateZ(0);
@@ -186,11 +165,7 @@
   display: inline;
 }
 
-/* Keep low-opacity white utility text readable on black */
-.text-white\/20 { color: rgb(255 255 255 / 0.38) !important; }
-.text-white\/25 { color: rgb(255 255 255 / 0.44) !important; }
-.text-white\/30 { color: rgb(255 255 255 / 0.52) !important; }
-.text-white\/40 { color: rgb(255 255 255 / 0.64) !important; }
+
 
 /* Existing motion helpers */
 @keyframes pulseDotAnim {

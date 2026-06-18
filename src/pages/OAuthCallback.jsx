@@ -85,25 +85,25 @@ export default function OAuthCallback() {
   }, [user, navigate])
 
   return (
-    <div className="w-full min-h-screen bg-[#0a0f0d] flex items-center justify-center p-4"
+    <div className="w-full min-h-screen bg-black flex items-center justify-center p-4"
       style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
-      <div className="bg-white/3 border border-white/8 rounded-2xl p-8 text-center max-w-sm w-full text-white">
+      <div className="bg-white/5 border border-white/8 rounded-2xl p-8 text-center max-w-sm w-full text-white">
         {error ? (
           <>
             <div className="text-red-400 text-3xl mb-4">✕</div>
             <h2 className="text-xl font-semibold mb-2" style={{ fontFamily: 'Sreda, sans-serif' }}>
               Connection failed
             </h2>
-            <p className="text-white/40 text-sm">{error}</p>
-            <p className="text-white/20 text-xs mt-3">Redirecting back…</p>
+            <p className="text-white/60 text-sm">{error}</p>
+            <p className="text-white/40 text-xs mt-3">Redirecting back…</p>
           </>
         ) : (
           <>
-            <div className="w-10 h-10 rounded-full border-2 border-[#3db274] border-t-transparent animate-spin mx-auto mb-6" />
+            <div className="w-10 h-10 rounded-full border-2 border-brand-light border-t-transparent animate-spin mx-auto mb-6" />
             <h2 className="text-xl font-semibold mb-2" style={{ fontFamily: 'Sreda, sans-serif' }}>
               Connecting Drive
             </h2>
-            <p className="text-white/40 text-sm">{status}</p>
+            <p className="text-white/60 text-sm">{status}</p>
           </>
         )}
       </div>

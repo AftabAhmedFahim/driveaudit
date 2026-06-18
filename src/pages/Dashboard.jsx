@@ -25,7 +25,7 @@ export default function Dashboard() {
         <p className="text-xs font-semibold text-white/60 uppercase tracking-widest">Drives</p>
         <button
           onClick={connectDrive}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs font-medium transition-all hover:scale-105"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand hover:bg-brand-hover text-white text-xs font-medium transition-all hover:scale-105"
         >
           <Plus className="w-3 h-3" />
           Add
@@ -38,12 +38,12 @@ export default function Dashboard() {
         </div>
       ) : drives.length === 0 ? (
         <div className="flex flex-col items-center justify-center flex-1 text-center py-8">
-          <div className="w-10 h-10 rounded-xl bg-[#3db274]/10 flex items-center justify-center mb-3">
-            <Cloud className="w-5 h-5 text-[#3db274]/40" />
+          <div className="w-10 h-10 rounded-xl bg-brand-light/10 flex items-center justify-center mb-3">
+            <Cloud className="w-5 h-5 text-brand-light/40" />
           </div>
-          <p className="text-white/25 text-xs leading-relaxed mb-3">Connect a Google Drive to get started</p>
+          <p className="text-white/40 text-xs leading-relaxed mb-3">Connect a Google Drive to get started</p>
           <button onClick={connectDrive}
-            className="px-3 py-1.5 rounded-full bg-[#3db274] hover:bg-[#2d8a5a] text-white text-xs transition-all">
+            className="px-3 py-1.5 rounded-full bg-brand hover:bg-brand-hover text-white text-xs transition-all">
             Connect Drive
           </button>
         </div>
@@ -79,13 +79,13 @@ export default function Dashboard() {
   )
 
   return (
-    <div className="w-full min-h-screen bg-[#0a0f0d] text-white flex flex-col" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
+    <div className="w-full min-h-screen bg-black text-white flex flex-col" style={{ fontFamily: 'SFProDisplay, sans-serif' }}>
 
       {/* Top Nav */}
       <motion.nav
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full border-b border-white/5 backdrop-blur-sm bg-[#0a0f0d]/90 sticky top-0 z-50"
+        className="w-full border-b border-white/5 backdrop-blur-sm bg-black/90 sticky top-0 z-50"
       >
         <div className="w-full px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -101,13 +101,13 @@ export default function Dashboard() {
           </div>
           <div className="flex items-center gap-4">
             {totalCarbon !== null && (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-[#3db274]/10 border border-[#3db274]/20 rounded-full">
-                <Leaf className="w-3.5 h-3.5 text-[#3db274]" />
-                <span className="text-xs text-[#3db274] font-medium">{(totalCarbon * 1000).toFixed(0)}g CO₂/yr</span>
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-light/10 border border-brand-light/20 rounded-full">
+                <Leaf className="w-3.5 h-3.5 text-brand-light" />
+                <span className="text-xs text-brand-light font-medium">{(totalCarbon * 1000).toFixed(0)}g CO₂/yr</span>
               </div>
             )}
-            <span className="text-sm text-white/30 hidden md:block">{user?.email}</span>
-            <button onClick={signOut} className="text-white/30 hover:text-white/60 transition-colors">
+            <span className="text-sm text-white/50 hidden md:block">{user?.email}</span>
+            <button onClick={signOut} className="text-white/50 hover:text-white/80 transition-colors">
               <LogOut className="w-4 h-4" />
             </button>
           </div>
@@ -146,7 +146,7 @@ export default function Dashboard() {
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-                className="fixed top-0 left-0 h-full w-72 bg-[#0a0f0d] border-r border-white/8 z-50 flex flex-col px-5 py-6 md:hidden"
+                className="fixed top-0 left-0 h-full w-72 bg-black border-r border-white/8 z-50 flex flex-col px-5 py-6 md:hidden"
               >
                 {/* Drawer header */}
                 <div className="flex items-center justify-between mb-6">
@@ -191,12 +191,12 @@ export default function Dashboard() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
-              className="rounded-2xl border border-white/5 bg-white/2 p-16 text-center"
+              className="rounded-2xl border border-white/5 bg-white/5 p-16 text-center"
             >
               <div className="text-4xl mb-4 opacity-10">◈</div>
-              <p className="text-white/20 text-sm">
+              <p className="text-white/40 text-sm">
                 Scan a drive from the {' '}
-                <button onClick={() => setSidebarOpen(true)} className="text-[#3db274]/60 hover:text-[#3db274] transition-colors md:hidden">
+                <button onClick={() => setSidebarOpen(true)} className="text-brand-light/60 hover:text-brand-light transition-colors md:hidden">
                   menu
                 </button>
                 <span className="hidden md:inline">sidebar</span>
