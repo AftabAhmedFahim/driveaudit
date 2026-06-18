@@ -143,6 +143,10 @@ describe('formatBytes', () => {
     expect(formatBytes(undefined)).toBe('0 B')
   })
 
+  it('formats negative bytes as 0 B', () => {
+    expect(formatBytes(-1024)).toBe('0 B')
+  })
+
   it('formats bytes (< 1 KB)', () => {
     // parseFloat strips trailing zeros: '512.0' → '512'
     expect(formatBytes(512)).toBe('512 B')

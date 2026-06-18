@@ -82,7 +82,7 @@ export default function OAuthCallback() {
     }
 
     run()
-  }, [user, navigate])
+  }, [user, navigate, fetchDrives])
 
   return (
     <div className="w-full min-h-screen bg-black flex items-center justify-center p-4"
