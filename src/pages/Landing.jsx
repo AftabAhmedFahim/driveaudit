@@ -32,11 +32,11 @@ function TypewriterCredit() {
 
   return (
     <a
-      href="https://github.com/aftabahmedfahim"
+      href="https://aftab-ahmed-fahim.netlify.app/"
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-1.5 group"
-      aria-label="Developed by Aftab Ahmed Fahim — GitHub"
+      aria-label="Developed by Aftab Ahmed Fahim"
     >
       <span className="text-sm text-white/50">Developed by</span>
       <span className="text-sm text-brand-light font-medium group-hover:text-brand-hover transition-colors">
@@ -48,17 +48,17 @@ function TypewriterCredit() {
 }
 
 const ICON_SIZE = 56
-const COL_GAP   = 120
-const ROW_A_Y   = 52
-const ROW_B_Y   = 172
-const START_X   = 96
+const COL_GAP = 120
+const ROW_A_Y = 52
+const ROW_B_Y = 172
+const START_X = 96
 const centres = {
-  a1: { x: START_X,             y: ROW_A_Y },
-  a2: { x: START_X + COL_GAP,   y: ROW_A_Y },
-  a3: { x: START_X + COL_GAP*2, y: ROW_A_Y },
-  b1: { x: START_X,             y: ROW_B_Y },
-  b2: { x: START_X + COL_GAP,   y: ROW_B_Y },
-  b3: { x: START_X + COL_GAP*2, y: ROW_B_Y },
+  a1: { x: START_X, y: ROW_A_Y },
+  a2: { x: START_X + COL_GAP, y: ROW_A_Y },
+  a3: { x: START_X + COL_GAP * 2, y: ROW_A_Y },
+  b1: { x: START_X, y: ROW_B_Y },
+  b2: { x: START_X + COL_GAP, y: ROW_B_Y },
+  b3: { x: START_X + COL_GAP * 2, y: ROW_B_Y },
 }
 
 function FileCard({ icon: Icon, isDuplicate, delay, label }) {
@@ -103,14 +103,14 @@ function DriveVisualization() {
   const VH = ROW_B_Y + ICON_SIZE / 2 + 40
 
   const driveA = [
-    { icon: FileText, isDuplicate: true,  delay: 0.1, label: 'report.pdf',  centre: centres.a1 },
-    { icon: Folder,   isDuplicate: false, delay: 0.2, label: 'Projects',    centre: centres.a2 },
-    { icon: FileText, isDuplicate: true,  delay: 0.3, label: 'backup.zip',  centre: centres.a3 },
+    { icon: FileText, isDuplicate: true, delay: 0.1, label: 'report.pdf', centre: centres.a1 },
+    { icon: Folder, isDuplicate: false, delay: 0.2, label: 'Projects', centre: centres.a2 },
+    { icon: FileText, isDuplicate: true, delay: 0.3, label: 'backup.zip', centre: centres.a3 },
   ]
   const driveB = [
-    { icon: FileText, isDuplicate: true,  delay: 0.4, label: 'report.pdf',  centre: centres.b1 },
-    { icon: FileText, isDuplicate: false, delay: 0.5, label: 'notes.txt',   centre: centres.b2 },
-    { icon: FileText, isDuplicate: true,  delay: 0.6, label: 'backup.zip',  centre: centres.b3 },
+    { icon: FileText, isDuplicate: true, delay: 0.4, label: 'report.pdf', centre: centres.b1 },
+    { icon: FileText, isDuplicate: false, delay: 0.5, label: 'notes.txt', centre: centres.b2 },
+    { icon: FileText, isDuplicate: true, delay: 0.6, label: 'backup.zip', centre: centres.b3 },
   ]
 
   return (
@@ -157,7 +157,7 @@ function DriveVisualization() {
             >
               <defs>
                 <linearGradient id="dup-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%"   stopColor="#10b981" stopOpacity="0.7" />
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.7" />
                   <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.7" />
                 </linearGradient>
               </defs>
@@ -197,9 +197,9 @@ function DriveVisualization() {
 // Types once on viewport entry — no looping
 function TypeText({ text, speed = 20, cardDelay = 0 }) {
   const [displayed, setDisplayed] = useState('')
-  const [done, setDone]           = useState(false)
-  const ref        = useRef(null)
-  const rafRef     = useRef(null)
+  const [done, setDone] = useState(false)
+  const ref = useRef(null)
+  const rafRef = useRef(null)
   const startedRef = useRef(false)
 
   useEffect(() => {
@@ -243,23 +243,23 @@ function TypeText({ text, speed = 20, cardDelay = 0 }) {
 }
 
 const features = [
-  { icon: Users,    title: 'Multi-account scanning', desc: 'Connect unlimited Google Drive accounts and scan them all in one unified view.' },
-  { icon: Copy,     title: 'Cross-drive duplicates',  desc: 'Find identical files spread across different accounts using MD5 fingerprinting.' },
-  { icon: Leaf,     title: 'Carbon footprint',         desc: 'See the real CO₂ cost of your digital clutter translated into km driven and Netflix hours.' },
-  { icon: Search,   title: 'Search across drives',     desc: 'One search bar finds any file across all your connected Google Drive accounts instantly.' },
+  { icon: Users, title: 'Multi-account scanning', desc: 'Connect unlimited Google Drive accounts and scan them all in one unified view.' },
+  { icon: Copy, title: 'Cross-drive duplicates', desc: 'Find identical files spread across different accounts using MD5 fingerprinting.' },
+  { icon: Leaf, title: 'Carbon footprint', desc: 'See the real CO₂ cost of your digital clutter translated into km driven and Netflix hours.' },
+  { icon: Search, title: 'Search across drives', desc: 'One search bar finds any file across all your connected Google Drive accounts instantly.' },
 ]
 
 const extras = [
-  { icon: Clock,       title: 'Find old files',       desc: "Identify files you haven't touched in years. Archive or delete them with confidence." },
-  { icon: HardDrive,   title: 'Large file detection', desc: 'Quickly spot files taking up the most space and decide what to keep or trash.' },
-  { icon: TrendingDown,title: 'One-click cleanup',    desc: 'Select files and trash them instantly — no need to switch between multiple Drive accounts.' },
+  { icon: Clock, title: 'Find old files', desc: "Identify files you haven't touched in years. Archive or delete them with confidence." },
+  { icon: HardDrive, title: 'Large file detection', desc: 'Quickly spot files taking up the most space and decide what to keep or trash.' },
+  { icon: TrendingDown, title: 'One-click cleanup', desc: 'Select files and trash them instantly — no need to switch between multiple Drive accounts.' },
 ]
 
 const stats = [
-  { value: '2.5M',   label: 'tonnes CO₂ from cloud storage yearly', from: 0, to: 2.5,   suffix: 'M', decimals: 1 },
-  { value: '68%',    label: 'of cloud files never accessed again',   from: 0, to: 68,    suffix: '%', decimals: 0 },
-  { value: '$0.023', label: 'per GB/month wasted on digital clutter',from: 0, to: 0.023, suffix: '',  prefix: '$', decimals: 3 },
-  { value: '100%',   label: 'free to get started',                   from: 0, to: 100,   suffix: '%', decimals: 0 },
+  { value: '2.5M', label: 'tonnes CO₂ from cloud storage yearly', from: 0, to: 2.5, suffix: 'M', decimals: 1 },
+  { value: '68%', label: 'of cloud files never accessed again', from: 0, to: 68, suffix: '%', decimals: 0 },
+  { value: '$0.023', label: 'per GB/month wasted on digital clutter', from: 0, to: 0.023, suffix: '', prefix: '$', decimals: 3 },
+  { value: '100%', label: 'free to get started', from: 0, to: 100, suffix: '%', decimals: 0 },
 ]
 
 function CountingNumber({ from, to, suffix = '', prefix = '', decimals = 0, duration = 1800, introComplete = false }) {
